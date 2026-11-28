@@ -324,6 +324,10 @@ export const translations = {
     whatsapp: {
       floatingLabel: "Discuter avec nous",
       badge: "En ligne"
+    },
+    announcement: {
+      text: "🎄 Préparez vos vacances de fin d'année avec Visado Service ! ✈️ Promotions sur une sélection de réservations d'hôtels toutes destinations • Billets d'avion • Traversées maritimes • Assurance voyage • Conseils et consulting voyage • Accompagnement personnalisé.",
+      ariaLabel: "Offres et prestations vacances de fin d'année — Accéder à nos prestations"
     }
   },
 
@@ -652,6 +656,10 @@ export const translations = {
     whatsapp: {
       floatingLabel: "تواصل معنا مباشرة",
       badge: "متصل الآن"
+    },
+    announcement: {
+      text: "🎄 حضّروا عطلة نهاية السنة مع Visado Service ! ✈️ عروض ترويجية على مجموعة مختارة من حجوزات الفنادق لجميع الوجهات • تذاكر الطيران • الرحلات البحرية • تأمين السفر • استشارات وتوجيه السفر • مرافقة مخصصة.",
+      ariaLabel: "عروض وخدمات عطلة نهاية السنة — الانتقال إلى قسم الخدمات"
     }
   },
 
@@ -980,6 +988,10 @@ export const translations = {
     whatsapp: {
       floatingLabel: "Chat with an Advisor",
       badge: "Online"
+    },
+    announcement: {
+      text: "🎄 Plan your year-end holidays with Visado Service! ✈️ Promotions on selected hotel bookings across all destinations • Flight tickets • Maritime crossings • Travel insurance • Travel consulting & advisory • Personalized accompaniment.",
+      ariaLabel: "Year-end holiday offers and services — Go to our services section"
     }
   }
 };

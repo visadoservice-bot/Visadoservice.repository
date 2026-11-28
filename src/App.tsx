@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
+import { AnnouncementBar } from './components/AnnouncementBar';
 import { Hero } from './components/Hero';
 import { Trust } from './components/Trust';
 import { Services } from './components/Services';
@@ -110,6 +111,12 @@ export default function App() {
         currentLang={currentLang}
         onLanguageChange={handleLanguageChange}
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
+      />
+
+      {/* 1.5 Barre promotionnelle animée (Offres vacances de fin d'année) */}
+      <AnnouncementBar
+        currentLang={currentLang}
+        onNavigateToServices={() => handleNavigateToSection('services')}
       />
 
       {/* Main Single Page Content */}

@@ -325,3 +325,65 @@
   transform: scale(1.08);
 }
 
+/* ==========================================================================
+   Scrolling Promotional Announcement Bar (Visado Service Brand)
+   ========================================================================== */
+@keyframes visado-marquee-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes visado-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.visado-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: visado-marquee-ltr 34s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .visado-marquee-track {
+    animation-duration: 38s;
+  }
+}
+
+[dir="rtl"] .visado-marquee-track {
+  animation-name: visado-marquee-rtl;
+}
+
+.visado-announcement-bar:hover .visado-marquee-track,
+.visado-announcement-bar:focus-within .visado-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visado-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+  .visado-marquee-duplicate {
+    display: none !important;
+  }
+  .visado-marquee-text {
+    white-space: normal !important;
+    text-align: center;
+    padding-inline-end: 0 !important;
+  }
+}
+
+
