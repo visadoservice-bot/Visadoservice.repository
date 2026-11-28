@@ -22,9 +22,12 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({ name, src, alt, classN
     <img
       src={src}
       alt={alt}
+      width={80}
+      height={24}
       onError={() => setHasError(true)}
       className={`h-6 object-contain hover:scale-105 transition-transform duration-250 ${className}`}
       loading="lazy"
+      decoding="async"
     />
   );
 };

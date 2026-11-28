@@ -36,6 +36,10 @@ export const Logo: React.FC<LogoProps> = ({ className = '', variant = 'header' }
           <img
             src={siteConfig.logoUrl}
             alt={siteConfig.name}
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
             onError={() => setHasError(true)}
             className={`${heightClass} w-auto object-contain rounded-lg`}
             referrerPolicy="no-referrer"

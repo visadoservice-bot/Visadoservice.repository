@@ -63,36 +63,98 @@ export default function App() {
     }
   }, []);
 
-  // Synchronize document language, text direction (RTL for Arabic), and SEO metadata
+  // Synchronize document language, text direction (RTL for Arabic), URL query param, SEO metadata & dynamic FAQ JSON-LD.
+  // Note: Les aperçus de partage sur WhatsApp/Facebook lisent uniquement le HTML statique (en arabe par défaut) sans exécuter JS.
   useEffect(() => {
     const isRtl = currentLang === 'ar';
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.documentElement.lang = currentLang;
-    
-    // Update page title and meta description dynamically
+
+    const baseUrl = 'https://www.visadoservice.online/';
+    const canonicalUrl =
+      currentLang === 'ar' ? baseUrl : `${baseUrl}?lang=${currentLang}`;
+
+    // Sync browser URL without reloading (preserve other query params and hash)
+    try {
+      const currentUrl = new URL(window.location.href);
+      if (currentLang === 'ar') {
+        currentUrl.searchParams.delete('lang');
+      } else {
+        currentUrl.searchParams.set('lang', currentLang);
+      }
+      const nextRelativeUrl = `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`;
+      const existingRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextRelativeUrl !== existingRelativeUrl) {
+        window.history.replaceState({}, '', nextRelativeUrl);
+      }
+    } catch {
+      // Ignore in restricted environments
+    }
+
+    // Create or update <link rel="canonical">
+    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    const setMetaTag = (selector: string, attrName: 'name' | 'property', attrValue: string, content: string) => {
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attrName, attrValue);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    const localeMap: Record<Language, string> = {
+      ar: 'ar_DZ',
+      fr: 'fr_FR',
+      en: 'en_US'
+    };
+
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', localeMap[currentLang]);
+
     const t = translations[currentLang];
     if (t?.meta?.title) {
       document.title = t.meta.title;
-      
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && t.meta.description) {
-        metaDesc.setAttribute('content', t.meta.description);
-      }
+      setMetaTag('meta[property="og:title"]', 'property', 'og:title', t.meta.title);
+      setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', t.meta.title);
+    }
+    if (t?.meta?.description) {
+      setMetaTag('meta[name="description"]', 'name', 'description', t.meta.description);
+      setMetaTag('meta[property="og:description"]', 'property', 'og:description', t.meta.description);
+      setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', t.meta.description);
+    }
 
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute('content', t.meta.title);
+    // Dynamic FAQPage JSON-LD aligned with active language (never emit Review / AggregateRating)
+    if (t?.faq?.items?.length) {
+      let faqScript = document.getElementById('faq-jsonld') as HTMLScriptElement | null;
+      if (!faqScript) {
+        faqScript = document.createElement('script');
+        faqScript.id = 'faq-jsonld';
+        faqScript.type = 'application/ld+json';
+        document.head.appendChild(faqScript);
       }
-
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc && t.meta.description) {
-        ogDesc.setAttribute('content', t.meta.description);
-      }
-
-      const ogLocale = document.querySelector('meta[property="og:locale"]');
-      if (ogLocale) {
-        ogLocale.setAttribute('content', currentLang === 'ar' ? 'ar_DZ' : 'fr_FR');
-      }
+      const faqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        inLanguage: currentLang,
+        mainEntity: t.faq.items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer
+          }
+        }))
+      };
+      faqScript.textContent = JSON.stringify(faqSchema);
     }
   }, [currentLang]);
 

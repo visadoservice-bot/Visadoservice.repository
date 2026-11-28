@@ -16,6 +16,10 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
 }) => {
   const isArabic = currentLang === 'ar';
   const isEnglish = currentLang === 'en';
+  const phoneSecondaryRaw = (siteConfig.phoneSecondary || '').replace(/\s+/g, '');
+  const hasLegalValue = (val?: string): val is string =>
+    Boolean(val && val.trim() !== '' && !val.trim().startsWith('['));
+  const legal = siteConfig.legalEntity;
 
   // Close on Escape key & block background scroll
   useEffect(() => {
@@ -94,13 +98,13 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <Globe className="w-4.5 h-4.5 text-blue-600 shrink-0" />
-                  <h3>استخدام الموقع</h3>
+                  <h3>استخدام الموقع وملفات الارتباط</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   هذا الموقع هو موقع تعريفي بخدمات <strong>Visado Service</strong>، ويهدف إلى تسهيل التواصل الأولي مع المكتب.
                 </p>
                 <p className="text-slate-700 leading-relaxed">
-                  تصفح الموقع متاح دون تسجيل أو إنشاء حساب. لا يستخدم الموقع Cookies لأغراض التتبع أو الإعلانات، ولا يعتمد على LocalStorage أو SessionStorage لتخزين بيانات المستخدم على جهازه.
+                  تصفح الموقع متاح دون تسجيل أو إنشاء حساب. لا يضع موقعنا أي ملفات تعريف ارتباط (Cookies) للتتبع أو الإعلانات، ولا يعتمد على LocalStorage أو SessionStorage لتخزين بيانات المستخدم على جهازه. مع ذلك، قد تضع الخدمات الخارجية المدمجة في الصفحة (مثل خريطة Google Maps أو مقاطع YouTube) ملفاتها الخاصة عند تحميلها من طرف المتصفح.
                 </p>
               </div>
 
@@ -108,7 +112,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <MessageCircle className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                  <h3>التواصل والبيانات</h3>
+                  <h3>التواصل والبيانات والخدمات الوسيطة</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   عند التواصل معنا عبر الموقع أو WhatsApp، قد نتلقى المعلومات التي تختارون تقديمها، مثل الاسم ورقم الهاتف ومحتوى الرسالة أو المعلومات المتعلقة بطلبكم.
@@ -116,6 +120,17 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <p className="text-slate-700 leading-relaxed">
                   تُستخدم هذه المعلومات فقط للتواصل المهني، والرد على الاستفسارات، وتحديد المواعيد، وتقديم التوجيه والمرافقة المطلوبة.
                 </p>
+                <div className="p-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs space-y-1.5">
+                  <p className="font-bold text-slate-900">الخدمات التقنية الخارجية المستخدمة عند التصفح أو التواصل :</p>
+                  <ul className="list-disc list-inside space-y-1 text-slate-600">
+                    <li><strong>FormSubmit</strong> (الولايات المتحدة) : لنقل رسائل نماذج التواصل إلى بريد الوكالة.</li>
+                    <li><strong>WhatsApp (Meta)</strong> : في حال اختياركم بدء محادثة مباشرة معنا عبر واتساب.</li>
+                    <li><strong>Google Maps</strong> : لعرض الخريطة التفاعلية لموقع الوكالة.</li>
+                    <li><strong>Google Fonts</strong> : لتحميل خطوط العرض على الموقع.</li>
+                    <li><strong>YouTube (youtube-nocookie.com)</strong> : لعرض الفيديوهات التعريفية عند تشغيلها.</li>
+                    <li><strong>Vercel</strong> : لاستضافة الموقع وتشغيل الخادم التقني.</li>
+                  </ul>
+                </div>
                 <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-2">
                   <Lock className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>لا يتم بيع أو تأجير بيانات العملاء لأغراض إعلانية أو تسويقية.</span>
@@ -144,31 +159,49 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <h3 className="text-slate-900 font-bold text-sm">المعلومات القانونية</h3>
                 
                 <div className="space-y-1.5 text-xs text-slate-700">
-                  <p className="font-bold text-slate-900 text-sm">Visado Service</p>
+                  {hasLegalValue(legal?.raisonSociale) && (
+                    <p className="font-bold text-slate-900 text-sm">{legal.raisonSociale}</p>
+                  )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>14, Rue Capitaine Hadri Mohamed, Oran 31000, Algérie</span>
+                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
                   </p>
+                  {hasLegalValue(legal?.registreCommerce) && (
+                    <p><span className="font-semibold text-slate-800">السجل التجاري (RC) : </span><span dir="ltr">{legal.registreCommerce}</span></p>
+                  )}
+                  {hasLegalValue(legal?.nif) && (
+                    <p><span className="font-semibold text-slate-800">الرقم الجبائي (NIF / NIS) : </span><span dir="ltr">{legal.nif}</span></p>
+                  )}
+                  {hasLegalValue(legal?.directeurPublication) && (
+                    <p><span className="font-semibold text-slate-800">مسؤول النشر : </span>{legal.directeurPublication}</p>
+                  )}
+                  {hasLegalValue(legal?.hebergeur) && (
+                    <p><span className="font-semibold text-slate-800">الاستضافة : </span><span dir="ltr">{legal.hebergeur}</span></p>
+                  )}
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/80">
-                  <p className="text-xs font-bold text-slate-800 mb-1.5">Téléphone / WhatsApp :</p>
+                  <p className="text-xs font-bold text-slate-800 mb-1.5">الهاتف / واتساب :</p>
                   <div className="flex flex-wrap items-center gap-3 text-xs font-semibold" dir="ltr">
                     <a
-                      href="tel:+213557426784"
+                      href={`tel:${siteConfig.phoneRaw}`}
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>+213 557 42 67 84</span>
+                      <span>{siteConfig.phone}</span>
                     </a>
-                    <span className="text-slate-300">|</span>
-                    <a
-                      href="tel:+213555778460"
-                      className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>+213 555 77 84 60</span>
-                    </a>
+                    {siteConfig.phoneSecondary && (
+                      <>
+                        <span className="text-slate-300">|</span>
+                        <a
+                          href={`tel:${phoneSecondaryRaw}`}
+                          className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>{siteConfig.phoneSecondary}</span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -186,13 +219,13 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <Globe className="w-4.5 h-4.5 text-blue-600 shrink-0" />
-                  <h3>Website Usage</h3>
+                  <h3>Website Usage & Cookies</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   This website is an informational showcase of <strong>Visado Service</strong>, aimed at facilitating initial contact with our office.
                 </p>
                 <p className="text-slate-700 leading-relaxed">
-                  Browsing the site is open without registration or account creation. The website does not use cookies for tracking or advertising purposes, and does not rely on LocalStorage or SessionStorage to store user data on their device.
+                  Browsing the site is open without registration or account creation. Our website sets no tracking or advertising cookies and does not use LocalStorage or SessionStorage to store user data on your device. However, embedded third-party services (such as Google Maps or YouTube players) may set their own cookies when loaded by your browser.
                 </p>
               </div>
 
@@ -200,7 +233,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <MessageCircle className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                  <h3>Communication & Data</h3>
+                  <h3>Communication, Data & Third-Party Services</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   When communicating with us via the website or WhatsApp, we may receive information you choose to provide, such as your name, phone number, message content, or details regarding your request.
@@ -208,6 +241,17 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <p className="text-slate-700 leading-relaxed">
                   This information is used strictly for professional communication, answering inquiries, scheduling appointments, and providing the requested guidance and accompaniment.
                 </p>
+                <div className="p-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs space-y-1.5">
+                  <p className="font-bold text-slate-900">Third-party technical services used on this site:</p>
+                  <ul className="list-disc list-inside space-y-1 text-slate-600">
+                    <li><strong>FormSubmit</strong> (United States): delivers inquiry form submissions to the agency email.</li>
+                    <li><strong>WhatsApp (Meta)</strong>: when you choose to start a direct conversation with us on WhatsApp.</li>
+                    <li><strong>Google Maps</strong>: displays the interactive office location map.</li>
+                    <li><strong>Google Fonts</strong>: loads web typography.</li>
+                    <li><strong>YouTube (youtube-nocookie.com)</strong>: plays agency presentation videos when triggered.</li>
+                    <li><strong>Vercel</strong>: hosts the website and handles technical access logs.</li>
+                  </ul>
+                </div>
                 <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-2">
                   <Lock className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Client data is never sold or rented for advertising or marketing purposes.</span>
@@ -236,31 +280,49 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <h3 className="text-slate-900 font-bold text-sm">Legal Information</h3>
                 
                 <div className="space-y-1.5 text-xs text-slate-700">
-                  <p className="font-bold text-slate-900 text-sm">Visado Service</p>
+                  {hasLegalValue(legal?.raisonSociale) && (
+                    <p className="font-bold text-slate-900 text-sm">{legal.raisonSociale}</p>
+                  )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>14, Rue Capitaine Hadri Mohamed, Oran 31000, Algérie</span>
+                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
                   </p>
+                  {hasLegalValue(legal?.registreCommerce) && (
+                    <p><span className="font-semibold text-slate-800">Trade Register (RC): </span>{legal.registreCommerce}</p>
+                  )}
+                  {hasLegalValue(legal?.nif) && (
+                    <p><span className="font-semibold text-slate-800">Tax ID (NIF / NIS): </span>{legal.nif}</p>
+                  )}
+                  {hasLegalValue(legal?.directeurPublication) && (
+                    <p><span className="font-semibold text-slate-800">Publication Director: </span>{legal.directeurPublication}</p>
+                  )}
+                  {hasLegalValue(legal?.hebergeur) && (
+                    <p><span className="font-semibold text-slate-800">Hosting: </span>{legal.hebergeur}</p>
+                  )}
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/80">
                   <p className="text-xs font-bold text-slate-800 mb-1.5">Phone / WhatsApp :</p>
                   <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
                     <a
-                      href="tel:+213557426784"
+                      href={`tel:${siteConfig.phoneRaw}`}
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>+213 557 42 67 84</span>
+                      <span>{siteConfig.phone}</span>
                     </a>
-                    <span className="text-slate-300">|</span>
-                    <a
-                      href="tel:+213555778460"
-                      className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>+213 555 77 84 60</span>
-                    </a>
+                    {siteConfig.phoneSecondary && (
+                      <>
+                        <span className="text-slate-300">|</span>
+                        <a
+                          href={`tel:${phoneSecondaryRaw}`}
+                          className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>{siteConfig.phoneSecondary}</span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -278,13 +340,13 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <Globe className="w-4.5 h-4.5 text-blue-600 shrink-0" />
-                  <h3>Utilisation du site</h3>
+                  <h3>Utilisation du site et cookies</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   Ce site est un site de présentation des prestations de <strong>Visado Service</strong>, et vise à faciliter le premier contact avec le bureau.
                 </p>
                 <p className="text-slate-700 leading-relaxed">
-                  La navigation sur le site est accessible sans inscription ni création de compte. Le site n'utilise aucun cookie à des fins de suivi ou de publicité, et ne s'appuie ni sur LocalStorage ni sur SessionStorage pour stocker des données utilisateur sur son appareil.
+                  La navigation sur le site est accessible sans inscription ni création de compte. Ce site ne dépose aucun cookie de suivi ou de publicité et n'utilise ni LocalStorage ni SessionStorage pour stocker des données utilisateur sur votre appareil. Toutefois, les services tiers intégrés (carte Google Maps, lecteurs YouTube) peuvent déposer leurs propres cookies lors de leur chargement par votre navigateur.
                 </p>
               </div>
 
@@ -292,7 +354,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <MessageCircle className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                  <h3>Communication et données</h3>
+                  <h3>Communication, données et services tiers</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
                   Lors de vos échanges avec nous via le site ou WhatsApp, nous pouvons recevoir les informations que vous choisissez de transmettre, telles que le nom, le numéro de téléphone, le contenu du message ou les informations relatives à votre demande.
@@ -300,6 +362,17 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <p className="text-slate-700 leading-relaxed">
                   Ces informations sont utilisées uniquement pour les échanges professionnels, les réponses aux demandes d’information, la prise de rendez-vous et l'orientation et l'accompagnement demandés.
                 </p>
+                <div className="p-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs space-y-1.5">
+                  <p className="font-bold text-slate-900">Services techniques tiers sollicités lors de la navigation ou d'une demande :</p>
+                  <ul className="list-disc list-inside space-y-1 text-slate-600">
+                    <li><strong>FormSubmit</strong> (États-Unis) : acheminement des formulaires par e-mail vers l'agence.</li>
+                    <li><strong>WhatsApp (Meta)</strong> : lorsque vous choisissez d'ouvrir une conversation directe avec nous.</li>
+                    <li><strong>Google Maps</strong> : affichage de la carte interactive de localisation.</li>
+                    <li><strong>Google Fonts</strong> : chargement des polices d'affichage du site.</li>
+                    <li><strong>YouTube (youtube-nocookie.com)</strong> : lecture des vidéos de présentation lorsque vous les lancez.</li>
+                    <li><strong>Vercel</strong> : hébergement du site et journaux techniques d'accès.</li>
+                  </ul>
+                </div>
                 <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-2">
                   <Lock className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Les données des clients ne sont en aucun cas vendues ou louées à des fins publicitaires ou marketing.</span>
@@ -328,31 +401,49 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                 <h3 className="text-slate-900 font-bold text-sm">Informations légales</h3>
                 
                 <div className="space-y-1.5 text-xs text-slate-700">
-                  <p className="font-bold text-slate-900 text-sm">Visado Service</p>
+                  {hasLegalValue(legal?.raisonSociale) && (
+                    <p className="font-bold text-slate-900 text-sm">{legal.raisonSociale}</p>
+                  )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>14, Rue Capitaine Hadri Mohamed, Oran 31000, Algérie</span>
+                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
                   </p>
+                  {hasLegalValue(legal?.registreCommerce) && (
+                    <p><span className="font-semibold text-slate-800">Registre du Commerce (RC) : </span>{legal.registreCommerce}</p>
+                  )}
+                  {hasLegalValue(legal?.nif) && (
+                    <p><span className="font-semibold text-slate-800">NIF / NIS : </span>{legal.nif}</p>
+                  )}
+                  {hasLegalValue(legal?.directeurPublication) && (
+                    <p><span className="font-semibold text-slate-800">Responsable de publication : </span>{legal.directeurPublication}</p>
+                  )}
+                  {hasLegalValue(legal?.hebergeur) && (
+                    <p><span className="font-semibold text-slate-800">Hébergement : </span>{legal.hebergeur}</p>
+                  )}
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/80">
                   <p className="text-xs font-bold text-slate-800 mb-1.5">Téléphone / WhatsApp :</p>
                   <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
                     <a
-                      href="tel:+213557426784"
+                      href={`tel:${siteConfig.phoneRaw}`}
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>+213 557 42 67 84</span>
+                      <span>{siteConfig.phone}</span>
                     </a>
-                    <span className="text-slate-300">|</span>
-                    <a
-                      href="tel:+213555778460"
-                      className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>+213 555 77 84 60</span>
-                    </a>
+                    {siteConfig.phoneSecondary && (
+                      <>
+                        <span className="text-slate-300">|</span>
+                        <a
+                          href={`tel:${phoneSecondaryRaw}`}
+                          className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>{siteConfig.phoneSecondary}</span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 </div>
 

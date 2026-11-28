@@ -2,5 +2,5 @@
   "name": "Visado Service | Agence Visa à Oran (Schengen, Canada & Billetterie)",
   "description": "Visado Service : agence visa et voyages à Oran (14 Rue Hadri Mohamed). Rendez-vous visa Schengen (Espagne, France, Italie), visa Canada & billetterie officielle.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

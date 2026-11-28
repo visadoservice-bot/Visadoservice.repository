@@ -12,6 +12,7 @@ import {
   Camera
 } from 'lucide-react';
 import { siteConfig } from '../data/config';
+import { googleRating } from '../data/reviews';
 import { Reveal } from './ScrollReveal';
 import { Language } from '../types';
 import { Card } from './Card';
@@ -93,11 +94,11 @@ export const Trust: React.FC<TrustProps> = ({
             />
           </Reveal>
 
-          {/* Pillar 2: Avis Clients Réels & Note Google Maps 4.9/5 */}
+          {/* Pillar 2: Avis Clients Réels & Note Google Maps */}
           <Reveal direction="up" delay={60} className="flex flex-col h-full">
             <Card
               icon={ShieldCheck}
-              badge="4.9 / 5 sur Google Maps"
+              badge={`${googleRating.toFixed(1)} / 5 sur Google Maps`}
               title={isArabic ? 'تقييمات موثقة من زبائن حقيقيين' : 'Avis Clients Vérifiés'}
               description={isArabic
                 ? 'أكثر من 120 تقييم حقيقي لمسافرين رافقناهم في إجراءات تأشيرة إسبانيا، فرنسا، كندا وحجوزات السفر.'

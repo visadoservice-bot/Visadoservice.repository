@@ -82,18 +82,12 @@ export interface TrustPillar {
   detail: string;
 }
 
-export interface TestimonialItem {
+export interface GoogleReview {
   id: string;
-  clientName: string;
-  destination: string;
-  year: string;
-  quote: string;
-  visaType: string;
-  rating?: number;
-  city?: string;
-  verified?: boolean;
-  avatarColor?: string;
-  date?: string;
+  author: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  date: string; // Format ISO YYYY-MM-DD (ex: "2026-11-15")
+  text: string;
 }
 
 export interface FaqItem {

@@ -196,12 +196,16 @@ export const Hero: React.FC<HeroProps> = ({
                       <img
                         src={imagery.realAgency.schengenVisaPassport}
                         alt="Passeport avec visa délivré par Visado Service"
+                        width={56}
+                        height={56}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                         onError={(e) => {
                           const target = e.currentTarget;
-                          if (!target.src.includes('visado_passport_schengen_card')) {
-                            target.src = '/images/visado_passport_schengen_card_1789171561863.jpg';
+                          if (target.src !== window.location.origin + imagery.fallbacks.localAgency) {
+                            target.src = imagery.fallbacks.localAgency;
                           }
                         }}
                       />

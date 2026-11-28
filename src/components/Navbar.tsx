@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { siteConfig, WHATSAPP_CONSULTANT_MESSAGE } from '../data/config';
+import { googleRating } from '../data/reviews';
 import { Language } from '../types';
 
 interface NavbarProps {
@@ -117,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: isArabic ? 'آراء وانطباعات الزبائن' : 'Avis Clients', 
       href: "#testimonials",
       icon: Star,
-      badge: isArabic ? '4.9/5 ⭐' : '4.9/5 ⭐',
+      badge: `${googleRating.toFixed(1)}/5 ⭐`,
     },
     { 
       id: 'contact',
@@ -168,7 +169,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-700 font-semibold hover:underline shrink-0"
               >
                 <MapPin className="w-3 h-3 text-slate-500" />
-                <span>{isArabic ? 'خرائط Google (4.9/5)' : 'Google Maps (4.9/5)'}</span>
+                <span>
+                  {isArabic
+                    ? `خرائط Google (${googleRating.toFixed(1)}/5)`
+                    : `Google Maps (${googleRating.toFixed(1)}/5)`}
+                </span>
                 <ExternalLink className="w-2.5 h-2.5 opacity-70" />
               </a>
             </div>
@@ -466,7 +471,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </p>
                       <p className="text-[11px] text-slate-300 flex items-center gap-1">
                         <Star className="w-3 h-3 text-amber-400 fill-current" />
-                        <span>{isArabic ? 'تقييم 4.9/5 على خرائط Google' : 'Note 4.9/5 sur Google Maps'}</span>
+                        <span>
+                          {isArabic
+                            ? `تقييم ${googleRating.toFixed(1)}/5 على خرائط Google`
+                            : `Note ${googleRating.toFixed(1)}/5 sur Google Maps`}
+                        </span>
                       </p>
                     </div>
                   </div>

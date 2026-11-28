@@ -17,9 +17,11 @@
     <meta name="author" content="Visado Service" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-    <!-- Canonical & Multilingual Hreflang -->
+    <!-- Canonical & Multilingual Hreflang
+         Note: Les aperçus de partage (WhatsApp, Facebook, X) lisent uniquement ce HTML statique
+         sans exécuter JavaScript ; les balises statiques ci-dessous sont donc toujours en arabe (langue par défaut). -->
     <link rel="canonical" href="https://www.visadoservice.online/" />
-    <link rel="alternate" hreflang="ar" href="https://www.visadoservice.online/?lang=ar" />
+    <link rel="alternate" hreflang="ar" href="https://www.visadoservice.online/" />
     <link rel="alternate" hreflang="fr" href="https://www.visadoservice.online/?lang=fr" />
     <link rel="alternate" hreflang="en" href="https://www.visadoservice.online/?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://www.visadoservice.online/" />
@@ -33,12 +35,14 @@
       property="og:description" 
       content="مكتب 14 نهج القبطان حادري محمد، وهران. استشارات السفر، حجوزات تذاكر الطيران، والمرافقة في الإجراءات والمواعيد بكل شفافية." 
     />
+    <!-- Cible à activer après génération : /images/og-cover.jpg (1200x630) -->
     <meta property="og:image" content="https://www.visadoservice.online/images/Exterieur.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Façade de Visado Service à Oran" />
     <meta property="og:locale" content="ar_DZ" />
     <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -49,6 +53,7 @@
       name="twitter:description" 
       content="مكتب 14 نهج القبطان حادري محمد، وهران. خدمات وحجوزات السفر واستشارات المواعيد." 
     />
+    <!-- Cible à activer après génération : /images/og-cover.jpg (1200x630) -->
     <meta name="twitter:image" content="https://www.visadoservice.online/images/Exterieur.png" />
     <meta name="twitter:image:alt" content="Bureaux Visado Service Oran" />
 
@@ -58,10 +63,10 @@
     <meta name="geo.position" content="35.704193;-0.643267" />
     <meta name="ICBM" content="35.704193, -0.643267" />
 
-    <!-- Mobile Theme Color & Icons -->
+    <!-- Mobile Theme Color & Icons (cibles à activer : /favicon-32.png et /apple-touch-icon.png) -->
     <meta name="theme-color" content="#002A79" />
-    <link rel="icon" type="image/png" href="/images/LOGO.png" />
-    <link rel="apple-touch-icon" href="/images/LOGO.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/LOGO.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/LOGO.png" />
 
     <!-- Google Fonts: Plus Jakarta Sans & Cairo for Arabic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,7 +96,7 @@
           "description": "Services d'accompagnement pour démarches de visa Schengen (Espagne, France, Italie, Allemagne), visa Canada, et assistance aux réservations de voyage à Oran.",
           "telephone": "+213557426784",
           "email": "visado273@gmail.com",
-          "priceRange": "DZD",
+          "availableLanguage": ["ar", "fr", "en"],
           "currenciesAccepted": "DZD",
           "paymentAccepted": "Cash, Virement",
           "address": {
@@ -137,60 +142,6 @@
             "https://www.instagram.com/visadoservice",
             "https://www.tiktok.com/@visadoservice",
             "https://www.facebook.com/visadoservice"
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://www.visadoservice.online/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Quels pays européens accompagnez-vous pour le visa Schengen à Oran ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Visado Service accompagne les voyageurs pour l'ensemble des principales destinations de l'espace Schengen au départ d'Oran : Espagne (rendez-vous et démarches BLS International), France (Capago), Italie, Allemagne, Belgique, Malte et autres pays européens."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Proposez-vous un accompagnement pour le visa Canada à Oran ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Oui. Notre équipe à Oran vous accompagne avec méthode pour votre démarche de visa touristique pour le Canada : vérification et organisation conforme des pièces justificatives, assistance aux formulaires officiels du portail IRCC et suivi des démarches biométriques."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quels documents dois-je fournir pour ma demande de visa ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "La liste dépend de votre statut (salarié, commerçant, profession libérale, étudiant, retraité) et du pays ciblé. Notre équipe audite votre profil et vous remet la liste exacte des pièces requises (passeport, fiches de paie ou registre de commerce, relevés bancaires, assurance voyage et justificatifs d'hébergement)."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Où se trouvent les bureaux de Visado Service ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Nos bureaux avec vitrine pignon sur rue sont situés au 14, Rue Capitaine Hadri Mohamed, 31000 Oran, Algérie. Nous vous accueillons sans rendez-vous du samedi au jeudi de 09h00 à 17h00."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Comment contacter directement un conseiller Visado Service ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Vous pouvez nous joindre directement par téléphone au +213 557 42 67 84 ou au +213 555 77 84 60, via WhatsApp au +213 557 42 67 84, ou vous rendre directement dans nos locaux à Oran."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Visado Service garantit-il l'obtention du visa ou un rendez-vous consulaire ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Non, en toute transparence. Les rendez-vous dépendent de leur disponibilité sur les plateformes officielles et ne peuvent être garantis. En cas d'indisponibilité, nous vous orientons vers le dépôt d'une demande écrite auprès de l'organisme concerné. Quant à la décision d'octroi du visa, elle relève exclusivement des autorités consulaires."
-              }
-            }
           ]
         }
       ]

@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink, Send, CheckCircle2, ShieldCheck, Zap, Sparkles } from 'lucide-react';
 import { siteConfig, WHATSAPP_DEFAULT_MESSAGE } from '../data/config';
+import { imagery } from '../data/imagery';
 import { translations } from '../data/translations';
 import { Reveal } from './ScrollReveal';
 import { Language, ContactFormData } from '../types';
 import { sendLeadNotification } from '../services/leadNotification';
+import {
+  validateInquiryForm,
+  hasFormErrors,
+  FormFieldErrors
+} from '../utils/validation';
 
 interface ContactSectionProps {
   currentLang: Language;
@@ -25,7 +31,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FormFieldErrors>({});
   const [honeypot, setHoneypot] = useState('');
+  const formDisplayedAtRef = useRef<number>(Date.now());
+  const isSubmittingRef = useRef<boolean>(false);
 
   // Destinations & Services rapides
   const quickDestinations = [
@@ -87,38 +96,63 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
 
   const handleWhatsAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (honeypot) return; // Anti-bot honeypot caught a submission
-    if (!formData.fullName.trim() || !formData.phone.trim() || isSubmitting) {
+    if (isSubmittingRef.current || isSubmitting) return;
+    if (honeypot) return;
+
+    const errors = validateInquiryForm(
+      {
+        fullName: formData.fullName,
+        phone: formData.phone,
+        message: formData.message
+      },
+      currentLang
+    );
+
+    if (hasFormErrors(errors)) {
+      setFieldErrors(errors);
+      setSubmitError(null);
       return;
     }
 
-    setIsSubmitting(true);
+    setFieldErrors({});
     setSubmitError(null);
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
 
-    const result = await sendLeadNotification({
-      fullName: formData.fullName,
-      phone: formData.phone,
-      email: formData.email,
-      destination: formData.destination,
-      profile: formData.profile,
-      visaType: formData.visaType,
-      message: formData.message,
-      source: 'Formulaire devis & contact (Bouton WhatsApp)'
-    });
+    try {
+      const result = await sendLeadNotification({
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        destination: formData.destination,
+        profile: formData.profile,
+        visaType: formData.visaType,
+        message: formData.message,
+        source: 'Formulaire devis & contact (Bouton WhatsApp)',
+        honeypot,
+        formDisplayedAt: formDisplayedAtRef.current
+      });
 
-    setIsSubmitting(false);
-
-    if (result.success) {
-      setIsSubmitted(true);
-      if (typeof window !== 'undefined') {
-        window.open(customWhatsAppUrl, '_blank');
+      if (result.success) {
+        setIsSubmitted(true);
+      } else {
+        const msgs = t.formValidation;
+        if (result.errorType === 'rate_limit') {
+          setSubmitError(msgs.rateLimited);
+        } else if (result.errorType === 'spam') {
+          setSubmitError(msgs.tooFast);
+        } else if (
+          result.errorType === 'network' ||
+          result.errorType === 'timeout'
+        ) {
+          setSubmitError(msgs.networkError);
+        } else {
+          setSubmitError(msgs.serverError);
+        }
       }
-    } else {
-      setSubmitError(
-        currentLang === 'ar'
-          ? 'تعذر إرسال الطلب تلقائياً عبر الخادم. يمكنكم التواصل معنا مباشرة عبر واتساب أو الاتصال الهاتفي :'
-          : 'La transmission automatique a rencontré un imprévu. Vous pouvez nous joindre directement via WhatsApp ou par téléphone :'
-      );
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -259,8 +293,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
             <div className="rounded-3xl overflow-hidden bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-[250ms] mb-6">
               <div className="relative aspect-[16/10] sm:aspect-[16/9] bg-slate-100 overflow-hidden group">
                 <img
-                  src="/images/Exterieur.png"
+                  src={imagery.realAgency.storefrontOran}
                   alt="Façade extérieure Visado Service Oran"
+                  width={800}
+                  height={450}
                   className="w-full h-full object-cover scale-[1.24] origin-[25%_48%] group-hover:scale-[1.29] transition-transform duration-500 ease-out"
                   style={{ objectPosition: '20% 48%' }}
                   loading="lazy"
@@ -331,7 +367,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
             <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-9 shadow-sm hover:shadow-xl transition-all duration-[250ms] overflow-hidden">
               
               {!isSubmitted ? (
-                <form onSubmit={handleWhatsAppSubmit} className="space-y-4 sm:space-y-5">
+                <form onSubmit={handleWhatsAppSubmit} noValidate className="space-y-4 sm:space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -407,48 +443,98 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                     <div>
                       <label htmlFor="contact-fullName" className="block text-xs font-bold text-slate-800 mb-1.5">
-                        {currentLang === 'ar' ? 'الاسم واللقب *' : 'Nom et Prénom *'}
+                        {currentLang === 'ar' ? 'الاسم واللقب *' : currentLang === 'en' ? 'Full Name *' : 'Nom et Prénom *'}
                       </label>
                       <input
                         id="contact-fullName"
                         type="text"
                         required
-                        placeholder="Ex: Karim Benali"
+                        maxLength={80}
+                        placeholder={t.contact.fullNamePlaceholder}
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-3.5 py-3 text-base sm:text-sm bg-slate-50/70 border border-slate-300 rounded-xl focus:bg-white focus:border-blue-600 focus:ring-3 focus:ring-blue-100 focus-visible:outline-none text-slate-900 transition-all placeholder:text-slate-500"
+                        aria-invalid={Boolean(fieldErrors.fullName)}
+                        aria-describedby={fieldErrors.fullName ? 'contact-fullName-error' : undefined}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (fieldErrors.fullName) {
+                            setFieldErrors((prev) => ({ ...prev, fullName: undefined }));
+                          }
+                        }}
+                        className={`w-full px-3.5 py-3 text-base sm:text-sm bg-slate-50/70 border rounded-xl focus:bg-white focus:ring-3 focus-visible:outline-none text-slate-900 transition-all placeholder:text-slate-500 ${
+                          fieldErrors.fullName
+                            ? 'border-red-500 focus:border-red-600 focus:ring-red-100'
+                            : 'border-slate-300 focus:border-blue-600 focus:ring-blue-100'
+                        }`}
                       />
+                      {fieldErrors.fullName && (
+                        <p id="contact-fullName-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                          {fieldErrors.fullName}
+                        </p>
+                      )}
                     </div>
 
                     <div>
                       <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-800 mb-1.5">
-                        {currentLang === 'ar' ? 'رقم الهاتف (واتساب) *' : 'Numéro de téléphone *'}
+                        {currentLang === 'ar' ? 'رقم الهاتف (واتساب) *' : currentLang === 'en' ? 'Phone Number (WhatsApp) *' : 'Numéro de téléphone *'}
                       </label>
                       <input
                         id="contact-phone"
                         type="tel"
                         required
-                        placeholder="Ex: 0550 12 34 56"
+                        placeholder={t.contact.phonePlaceholder}
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3.5 py-3 text-base sm:text-sm bg-slate-50/70 border border-slate-300 rounded-xl focus:bg-white focus:border-blue-600 focus:ring-3 focus:ring-blue-100 focus-visible:outline-none text-slate-900 transition-all placeholder:text-slate-500"
+                        aria-invalid={Boolean(fieldErrors.phone)}
+                        aria-describedby={fieldErrors.phone ? 'contact-phone-error' : undefined}
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (fieldErrors.phone) {
+                            setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                          }
+                        }}
+                        className={`w-full px-3.5 py-3 text-base sm:text-sm bg-slate-50/70 border rounded-xl focus:bg-white focus:ring-3 focus-visible:outline-none text-slate-900 transition-all placeholder:text-slate-500 ${
+                          fieldErrors.phone
+                            ? 'border-red-500 focus:border-red-600 focus:ring-red-100'
+                            : 'border-slate-300 focus:border-blue-600 focus:ring-blue-100'
+                        }`}
                       />
+                      {fieldErrors.phone && (
+                        <p id="contact-phone-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                          {fieldErrors.phone}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   {/* 4. Optional message */}
                   <div>
                     <label htmlFor="contact-message" className="block text-xs font-bold text-slate-800 mb-1.5">
-                      {currentLang === 'ar' ? 'سؤال أو تفاصيل إضافية (اختياري)' : 'Précisions ou questions (facultatif)'}
+                      {currentLang === 'ar' ? 'سؤال أو تفاصيل إضافية (اختياري)' : currentLang === 'en' ? 'Questions or details (optional)' : 'Précisions ou questions (facultatif)'}
                     </label>
                     <textarea
                       id="contact-message"
                       rows={2}
-                      placeholder={currentLang === 'ar' ? 'صف باختصار مشروع سفركم، التواريخ المرغوبة أو استفساراتكم...' : 'Ex: Projet de voyage, dates prévues, questions sur les démarches ou réservations...'}
+                      maxLength={1000}
+                      placeholder={t.contact.messagePlaceholder}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-slate-50/70 border border-slate-300 rounded-xl focus:bg-white focus:border-blue-600 focus:ring-3 focus:ring-blue-100 focus-visible:outline-none text-slate-900 transition-all resize-none placeholder:text-slate-500"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value });
+                        if (fieldErrors.message) {
+                          setFieldErrors((prev) => ({ ...prev, message: undefined }));
+                        }
+                      }}
+                      className={`w-full px-3.5 py-2.5 text-base sm:text-sm bg-slate-50/70 border rounded-xl focus:bg-white focus:ring-3 focus-visible:outline-none text-slate-900 transition-all resize-none placeholder:text-slate-500 ${
+                        fieldErrors.message
+                          ? 'border-red-500 focus:border-red-600 focus:ring-red-100'
+                          : 'border-slate-300 focus:border-blue-600 focus:ring-blue-100'
+                      }`}
                     />
+                    {fieldErrors.message && (
+                      <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                        {fieldErrors.message}
+                      </p>
+                    )}
                   </div>
 
                   {/* Honeypot anti-spam field (hidden from users) */}
@@ -456,6 +542,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <label htmlFor="contact-hp">Ne pas remplir</label>
                     <input
                       id="contact-hp"
+                      name="_honey"
                       type="text"
                       tabIndex={-1}
                       autoComplete="off"
@@ -466,24 +553,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
 
                   {/* Error Notification Banner if submission fails */}
                   {submitError && (
-                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs space-y-2">
+                    <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs space-y-2">
                       <p className="font-semibold">{submitError}</p>
                       <div className="flex flex-wrap gap-2 pt-1">
                         <a
                           href={customWhatsAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-1.5 bg-[#25D366] text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5"
                         >
                           <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                          <span>WhatsApp</span>
+                          <span>{t.contact.continueWhatsApp}</span>
                         </a>
                         <a
                           href={`tel:${siteConfig.phoneRaw}`}
-                          className="px-3 py-1.5 bg-blue-600 text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[#003E92] hover:bg-[#002D6B] text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>Appeler</span>
+                          <span>{siteConfig.phone}</span>
                         </a>
                       </div>
                     </div>
@@ -558,12 +645,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                       className="bg-[#25D366] hover:bg-[#20ba5a] active:bg-[#1da851] text-white font-bold text-xs sm:text-sm py-3.5 px-6 rounded-xl shadow-xs inline-flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4 fill-current" />
-                      <span>{currentLang === 'ar' ? 'فتح المحادثة على واتساب الآن' : 'Ouvrir sur WhatsApp maintenant'}</span>
+                      <span>{t.contact.continueWhatsApp}</span>
                     </a>
 
                     <a
                       href={`tel:${siteConfig.phoneRaw}`}
-                      className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs sm:text-sm py-3.5 px-5 rounded-xl shadow-xs inline-flex items-center justify-center gap-2"
+                      className="bg-[#003E92] hover:bg-[#002D6B] active:bg-[#002458] text-white font-semibold text-xs sm:text-sm py-3.5 px-5 rounded-xl shadow-xs inline-flex items-center justify-center gap-2"
                     >
                       <Phone className="w-4 h-4" />
                       <span>{currentLang === 'ar' ? `اتصال : ${siteConfig.phone}` : `Appeler le ${siteConfig.phone}`}</span>
@@ -593,6 +680,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <button
                       onClick={() => {
                         setIsSubmitted(false);
+                        setFieldErrors({});
+                        setSubmitError(null);
+                        formDisplayedAtRef.current = Date.now();
                         setFormData({
                           fullName: '',
                           phone: '',

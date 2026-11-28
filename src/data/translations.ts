@@ -237,12 +237,14 @@ export const translations = {
       overline: "AVIS VÉRIFIÉS GOOGLE MAPS",
       heading: "Transparence & Confiance : nos avis réels sur Google Maps",
       subheading: "Parce que votre projet de voyage mérite une confiance absolue, Visado Service ne publie aucun faux avis. Tous les retours d'expérience et notes sont certifiés et consultables en direct sur notre fiche Google Maps officielle.",
-      googleRatingText: "Note 4.9/5 sur notre fiche officielle Google Maps",
       badgeVerified: "Fiche d'établissement vérifiée",
-      viewOnMaps: "Consulter tous nos avis sur Google Maps",
+      viewOnMaps: "Voir tous les avis",
       leaveReview: "Déposer un avis sur Google",
       transparencyNotice: "Transparence garantie : nous ne publions aucun avis fictif. Tous les témoignages de nos clients sont déposés publiquement par de vrais demandeurs sur Google.",
-      items: []
+      reviewCountSuffix: "avis",
+      excerptsTitle: "Extraits d'avis publiés sur Google Maps",
+      lastUpdatedPrefix: "Mis à jour en",
+      loadMoreReviews: "Afficher plus d'avis"
     },
     faq: {
       overline: "QUESTIONS FRÉQUENTES",
@@ -328,6 +330,18 @@ export const translations = {
     announcement: {
       text: "🎄 Préparez vos vacances de fin d'année avec Visado Service ! ✈️ Promotions sur une sélection de réservations d'hôtels toutes destinations • Billets d'avion • Traversées maritimes • Assurance voyage • Conseils et consulting voyage • Accompagnement personnalisé.",
       ariaLabel: "Offres et prestations vacances de fin d'année — Accéder à nos prestations"
+    },
+    formValidation: {
+      nameRequired: "Veuillez saisir votre nom et prénom.",
+      nameLength: "Le nom doit contenir entre 2 et 80 caractères.",
+      phoneRequired: "Veuillez saisir votre numéro de téléphone.",
+      phoneInvalid: "Numéro invalide (ex. 0550 12 34 56, +213 550... ou +format international).",
+      emailInvalid: "Veuillez saisir une adresse e-mail valide.",
+      messageTooLong: "Le message ne doit pas dépasser 1000 caractères.",
+      tooFast: "Veuillez patienter quelques secondes avant d'envoyer le formulaire.",
+      rateLimited: "Une demande vient d'être envoyée. Merci de patienter 30 secondes avant un nouvel envoi.",
+      networkError: "Impossible de joindre le serveur (connexion ou délai dépassé). Utilisez WhatsApp ou le téléphone ci-dessous :",
+      serverError: "L'envoi automatique par e-mail a échoué. Utilisez WhatsApp ou le téléphone ci-dessous :"
     }
   },
 
@@ -569,12 +583,14 @@ export const translations = {
       overline: "تقييمات معتمدة على خرائط GOOGLE",
       heading: "الشفافية الكاملة : تجارب وآراء عملائنا الحقيقية",
       subheading: "لأن مشروع سفركم يستحق الثقة والوضوح التام، لا تنشر Visado Service أي تقييم وهمي أو غير حقيقي. جميع تقييمات وتجارب المسافرين موثقة ومتاحة مباشرة عبر صفحتنا الرسمية على خرائط Google.",
-      googleRatingText: "تقييم 4.9/5 على صفحتنا الرسمية بخرائط Google",
       badgeVerified: "نشاط رسمي موثق",
-      viewOnMaps: "مشاهدة جميع التقييمات على خرائط Google",
+      viewOnMaps: "عرض كل التقييمات",
       leaveReview: "إضافة تقييمكم على Google",
       transparencyNotice: "شفافية ومصداقية تامة : لا نضع أي تقييم وهمي. تجدون تجارب العملاء منشورة علناً وبكل مصداقية عبر صفحتنا على Google Maps.",
-      items: []
+      reviewCountSuffix: "تقييم",
+      excerptsTitle: "مقتطفات من تقييمات منشورة على خرائط Google",
+      lastUpdatedPrefix: "آخر تحديث في",
+      loadMoreReviews: "عرض المزيد من التقييمات"
     },
     faq: {
       overline: "الأسئلة الشائعة",
@@ -660,6 +676,18 @@ export const translations = {
     announcement: {
       text: "🎄 حضّروا عطلة نهاية السنة مع Visado Service ! ✈️ عروض ترويجية على مجموعة مختارة من حجوزات الفنادق لجميع الوجهات • تذاكر الطيران • الرحلات البحرية • تأمين السفر • استشارات وتوجيه السفر • مرافقة مخصصة.",
       ariaLabel: "عروض وخدمات عطلة نهاية السنة — الانتقال إلى قسم الخدمات"
+    },
+    formValidation: {
+      nameRequired: "يرجى إدخال الاسم الكامل.",
+      nameLength: "يجب أن يحتوي الاسم على ما بين 2 و80 حرفاً.",
+      phoneRequired: "يرجى إدخال رقم الهاتف.",
+      phoneInvalid: "رقم الهاتف غير صالح (مثال: 0550 12 34 56 أو +213 550... أو صيغة دولية +).",
+      emailInvalid: "يرجى إدخال بريد إلكتروني صحيح.",
+      messageTooLong: "يجب ألا يتجاوز نص الرسالة 1000 حرف.",
+      tooFast: "يرجى الانتظار بضع ثوانٍ قبل إرسال الطلب.",
+      rateLimited: "تم إرسال طلب للتو. يرجى الانتظار 30 ثانية قبل إرسال طلب جديد.",
+      networkError: "تعذر الاتصال بالخادم أو انتهت مهلة الطلب. يمكنكم التواصل مباشرة عبر واتساب أو الهاتف :",
+      serverError: "تعذر إرسال الطلب تلقائياً عبر الخادم. يمكنكم التواصل مباشرة عبر واتساب أو الهاتف :"
     }
   },
 
@@ -901,12 +929,14 @@ export const translations = {
       overline: "VERIFIED GOOGLE MAPS REVIEWS",
       heading: "Total Transparency: Real Client Reviews on Google Maps",
       subheading: "Because trust cannot be purchased through artificial feedback, Visado Service publishes zero mock reviews. All applicant experiences and ratings are verified and viewable in real time on our official Google Maps listing.",
-      googleRatingText: "Rating 4.9/5 on our official Google Maps profile",
       badgeVerified: "Verified Business Profile",
-      viewOnMaps: "View all reviews on Google Maps",
+      viewOnMaps: "See all reviews",
       leaveReview: "Leave a Google Review",
       transparencyNotice: "Guaranteed authenticity: we do not publish fictional reviews. All client feedback is publicly submitted by verified travelers on our Google profile.",
-      items: []
+      reviewCountSuffix: "reviews",
+      excerptsTitle: "Excerpts of reviews published on Google Maps",
+      lastUpdatedPrefix: "Updated in",
+      loadMoreReviews: "Show more reviews"
     },
     faq: {
       overline: "FREQUENT QUESTIONS",
@@ -992,6 +1022,18 @@ export const translations = {
     announcement: {
       text: "🎄 Plan your year-end holidays with Visado Service! ✈️ Promotions on selected hotel bookings across all destinations • Flight tickets • Maritime crossings • Travel insurance • Travel consulting & advisory • Personalized accompaniment.",
       ariaLabel: "Year-end holiday offers and services — Go to our services section"
+    },
+    formValidation: {
+      nameRequired: "Please enter your full name.",
+      nameLength: "Name must be between 2 and 80 characters.",
+      phoneRequired: "Please enter your phone number.",
+      phoneInvalid: "Invalid phone number (e.g. 0550 12 34 56, +213 550..., or international +...).",
+      emailInvalid: "Please enter a valid email address.",
+      messageTooLong: "Message must not exceed 1000 characters.",
+      tooFast: "Please wait a few seconds before submitting the form.",
+      rateLimited: "A request was just submitted. Please wait 30 seconds before sending another.",
+      networkError: "Unable to reach the server (connection or timeout). Please use WhatsApp or phone below:",
+      serverError: "Automatic email submission failed. Please use WhatsApp or phone below:"
     }
   }
 };

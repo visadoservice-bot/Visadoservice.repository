@@ -1,4 +1,5 @@
 import { SiteConfig } from '../types';
+import { imagery } from './imagery';
 
 export const siteConfig: SiteConfig = {
   name: "Visado Service",
@@ -20,7 +21,7 @@ export const siteConfig: SiteConfig = {
   tiktokUrl: "https://www.tiktok.com/@visadoservice",
   facebookName: "Visado Service",
   facebookUrl: "https://www.facebook.com/visadoservice",
-  logoUrl: "/images/LOGO.png",
+  logoUrl: imagery.brand.logo,
   serviceZone: "Oran & Algérie",
   // Interactive Google Maps centered on official Visado service visa profile in Oran
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.957582299863!2d-0.6432667!3d35.704193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89271254e3c1%3A0xc66ecc6e44e7a3aa!2sVisado%20service%20visa!5e0!3m2!1sfr!2sdz!4v1710000000000!5m2!1sfr!2sdz",
@@ -31,11 +32,11 @@ export const siteConfig: SiteConfig = {
   openingHoursEn: "Saturday – Thursday: 09:00 AM – 05:00 PM",
   legalEntity: {
     raisonSociale: "Visado Service",
-    registreCommerce: "[À RENSEIGNER : N° RC]", // Champ réservé pour le numéro de Registre de Commerce
-    nif: "[À RENSEIGNER : NIF / NIS]", // Champ réservé pour l'identifiant fiscal
-    directeurPublication: "[À RENSEIGNER : Nom du responsable]", // Champ réservé pour le responsable de publication
+    registreCommerce: "", // à compléter par le propriétaire
+    nif: "", // à compléter par le propriétaire
+    directeurPublication: "", // à compléter par le propriétaire
     hebergeur: "Vercel Inc., 340 S Lemon Ave #1142 Walnut, CA 91789, USA",
-    contactProcessor: "FormSubmit (service sécurisé de transmission d'e-mails sans stockage de base de données)"
+    contactProcessor: "FormSubmit"
   }
 };
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Share2, MapPin, Star, Copy, Check, ExternalLink, X, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../data/config';
+import { googleRating } from '../data/reviews';
 import { Language } from '../types';
 
 interface ShareWidgetProps {
@@ -217,7 +218,9 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
                       {isArabic ? '3. إضافة تقييم على Google' : '3. Laisser un avis Google'}
                     </h4>
                     <p className="text-[11px] text-amber-800 font-medium truncate">
-                      {isArabic ? 'تقييم 4.9/5 ⭐ — شاركنا تجربتك' : 'Note 4.9/5 ⭐ — Votre avis compte'}
+                      {isArabic
+                        ? `تقييم ${googleRating.toFixed(1)}/5 ⭐ — شاركنا تجربتك`
+                        : `Note ${googleRating.toFixed(1)}/5 ⭐ — Votre avis compte`}
                     </p>
                   </div>
                 </div>

@@ -396,6 +396,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                 <img
                   src={mediaItems[0].imageUrl}
                   alt={currentLang === 'ar' ? mediaItems[0].titleAr : mediaItems[0].titleFr}
+                  width={800}
+                  height={600}
                   className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   style={{ objectPosition: '22% center' }}
                   loading="lazy"
@@ -481,9 +483,17 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                     <img
                       src={mediaItems[1].imageUrl}
                       alt={currentLang === 'ar' ? mediaItems[1].titleAr : mediaItems[1].titleFr}
+                      width={480}
+                      height={360}
                       className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (target.dataset.fallbackApplied) return;
+                        target.dataset.fallbackApplied = 'true';
+                        target.src = imagery.fallbacks.localAgency;
+                      }}
                     />
 
                     {/* Gradient overlay */}
@@ -538,6 +548,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                 <img
                   src={mediaItems[2].imageUrl}
                   alt={currentLang === 'ar' ? mediaItems[2].titleAr : mediaItems[2].titleFr}
+                  width={600}
+                  height={400}
                   className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -578,6 +590,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                 <img
                   src={mediaItems[3].imageUrl}
                   alt={currentLang === 'ar' ? mediaItems[3].titleAr : mediaItems[3].titleFr}
+                  width={480}
+                  height={360}
                   className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -615,6 +629,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                 <img
                   src={mediaItems[4].imageUrl}
                   alt={currentLang === 'ar' ? mediaItems[4].titleAr : mediaItems[4].titleFr}
+                  width={480}
+                  height={360}
                   className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -651,6 +667,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                 <img
                   src={mediaItems[5].imageUrl}
                   alt={currentLang === 'ar' ? mediaItems[5].titleAr : mediaItems[5].titleFr}
+                  width={480}
+                  height={360}
                   className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -694,9 +712,17 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                     <img
                       src={item.imageUrl}
                       alt={currentLang === 'ar' ? item.titleAr : item.titleFr}
+                      width={600}
+                      height={400}
                       className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (target.dataset.fallbackApplied) return;
+                        target.dataset.fallbackApplied = 'true';
+                        target.src = imagery.fallbacks.localAgency;
+                      }}
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/15" />
@@ -799,7 +825,17 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                   <img
                     src={currentLightboxItem.imageUrl}
                     alt={currentLang === 'ar' ? currentLightboxItem.titleAr : currentLightboxItem.titleFr}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-[65vh] sm:max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10 transition-all duration-300"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.dataset.fallbackApplied) return;
+                      target.dataset.fallbackApplied = 'true';
+                      target.src = imagery.fallbacks.localAgency;
+                    }}
                   />
                 </div>
               )}
@@ -878,7 +914,17 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                   <img
                     src={item.imageUrl}
                     alt={item.titleFr}
+                    width={64}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.dataset.fallbackApplied) return;
+                      target.dataset.fallbackApplied = 'true';
+                      target.src = imagery.fallbacks.localAgency;
+                    }}
                   />
                   {item.type === 'video' && (
                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
