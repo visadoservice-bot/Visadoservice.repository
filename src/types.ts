@@ -3,6 +3,7 @@ export type Language = 'fr' | 'ar' | 'en';
 export interface SiteConfig {
   name: string;
   tagline: string;
+  websiteUrl?: string;
   agencyCity: string;
   address: string;
   postalCode: string;

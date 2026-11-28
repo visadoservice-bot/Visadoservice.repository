@@ -3,6 +3,7 @@ import { SiteConfig } from '../types';
 export const siteConfig: SiteConfig = {
   name: "Visado Service",
   tagline: "Services liés au voyage, assistance aux démarches et réservations à Oran",
+  websiteUrl: "https://www.visadoservice.online/",
   agencyCity: "Oran, Algérie",
   address: "14, Rue Capitaine Hadri Mohamed, Oran",
   postalCode: "31000",

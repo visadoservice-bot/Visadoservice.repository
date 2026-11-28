@@ -23,7 +23,11 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
   }, [isOpen]);
 
   const isArabic = currentLang === 'ar';
-  const siteUrl = typeof window !== 'undefined' ? window.location.href : 'https://visadoservice.dz/';
+  const officialUrl = siteConfig.websiteUrl || 'https://www.visadoservice.online/';
+  const siteUrl =
+    typeof window !== 'undefined' && window.location.hostname.includes('visadoservice.online')
+      ? window.location.href
+      : officialUrl;
 
   const handleShareSite = async () => {
     if (typeof navigator !== 'undefined' && navigator.share) {
