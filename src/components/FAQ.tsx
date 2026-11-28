@@ -73,7 +73,7 @@ export const FAQ: React.FC<FAQProps> = ({ currentLang, onOpenConsultation }) => 
                     </div>
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-[250ms] shrink-0 ${
-                        isOpen ? 'rotate-180 bg-slate-100 text-slate-800' : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200/70'
+                        isOpen ? 'rotate-180 bg-slate-100 text-slate-800' : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200/70'
                       }`}
                       aria-hidden="true"
                     >

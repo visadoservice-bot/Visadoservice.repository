@@ -74,7 +74,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ currentLang, onOpenConsultation })
                 ? 'Expertise and dedication for your travel aspirations'
                 : 'Une équipe à votre écoute pour organiser votre voyage'}
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
               {currentLang === 'ar'
                 ? 'نرافقكم خطوة بخطوة بكل شفافية، من الاستشارة والمساعدة في الحجوزات إلى المتابعة الدقيقة.'
                 : 'Découvrez les engagements de confiance et de proximité qui font l\'identité de Visado Service à Oran.'}

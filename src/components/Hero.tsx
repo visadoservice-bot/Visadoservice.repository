@@ -4,6 +4,7 @@ import { siteConfig, WHATSAPP_CONSULTANT_MESSAGE } from '../data/config';
 import { translations } from '../data/translations';
 import { imagery } from '../data/imagery';
 import { Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface HeroProps {
   currentLang: Language;
@@ -31,13 +32,13 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="lg:col-span-7 flex flex-col justify-center">
             
             {/* 1. Petite indication: "VISADO SERVICE — ORAN" */}
-            <div className="animate-hero-fade flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-slate-500 mb-3 sm:mb-4">
+            <div className="animate-hero-fade flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-slate-600 mb-3 sm:mb-4">
               <span className="w-2 h-2 rounded-full bg-[#003E92] shrink-0" />
               <span className="text-slate-900 font-bold">VISADO SERVICE</span>
               <span className="text-slate-300 font-light">—</span>
               <span className="text-slate-700 tracking-[0.22em]">ORAN</span>
               <span className="hidden sm:inline text-slate-300">·</span>
-              <span className="hidden sm:inline text-slate-500 font-medium normal-case tracking-normal text-[11px]">
+              <span className="hidden sm:inline text-slate-600 font-medium normal-case tracking-normal text-[11px]">
                 {currentLang === 'ar' ? '14 شارع حادري محمد' : '14 Rue Hadri Mohamed'}
               </span>
             </div>
@@ -104,15 +105,15 @@ export const Hero: React.FC<HeroProps> = ({
                 className="px-4 py-3.5 sm:py-4 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 hover:border-slate-300 text-sm font-semibold rounded-2xl active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-2xs"
               >
                 <Phone className="w-4 h-4 text-[#003E92] shrink-0" />
-                <span dir="ltr">{siteConfig.phone}</span>
+                <Ltr>{siteConfig.phone}</Ltr>
               </a>
             </div>
 
             {/* 5. Petits éléments de confiance autour du CTA */}
-            <div className="animate-hero-fade-late flex flex-wrap items-center gap-y-2 gap-x-3 text-xs text-slate-500 pt-1">
+            <div className="animate-hero-fade-late flex flex-wrap items-center gap-y-2 gap-x-3 text-xs text-slate-600 pt-1">
               <span className="flex items-center gap-1.5 font-medium text-slate-700">
-                <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                <span>14, Rue Hadri Mohamed, Oran</span>
+                <MapPin className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                <Ltr>14, Rue Hadri Mohamed, Oran</Ltr>
               </span>
               <span className="text-slate-300" aria-hidden="true">·</span>
               <span className="flex items-center gap-1.5 font-medium text-slate-700">
@@ -132,7 +133,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Sub-bar: Key Destinations ticker */}
             <div className="animate-hero-fade-late mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-200/70 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                 {currentLang === 'ar' ? 'الوجهات الرئيسية :' : 'Destinations courantes :'}
               </span>
               <div className="flex flex-wrap items-center gap-2.5 font-medium text-slate-700">
@@ -179,7 +180,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="text-xs font-bold text-slate-900">
                     {currentLang === 'ar' ? 'وكالة مفتوحة بوهران' : 'Agence ouverte à Oran'}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-normal">· 09h - 17h</span>
+                  <span className="text-[11px] text-slate-600 font-normal">· 09h - 17h</span>
                 </div>
 
                 {/* Top Right Mini Compass Icon */}
@@ -220,8 +221,8 @@ export const Hero: React.FC<HeroProps> = ({
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                         Visado Service · Oran
                       </h4>
-                      <p className="text-[11px] text-slate-500 truncate" dir="ltr">
-                        📍 14, Rue Hadri Mohamed, Oran
+                      <p className="text-[11px] text-slate-600 truncate">
+                        📍 <Ltr>14, Rue Hadri Mohamed, Oran</Ltr>
                       </p>
                     </div>
 

@@ -63,7 +63,7 @@ export const Services: React.FC<ServicesProps> = ({
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1 group-hover:text-[#003E92] transition-colors duration-200">
                       {service.title}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-500 mb-2.5">
+                    <p className="text-xs font-semibold text-slate-600 mb-2.5">
                       {service.subtitle}
                     </p>
 
@@ -86,7 +86,7 @@ export const Services: React.FC<ServicesProps> = ({
                   {/* Ligne décorative sobre tout en bas de chaque carte */}
                   {/* Carte 1 : Espace Schengen */}
                   {service.id === 'schengen' && (
-                    <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
                       <span className="font-medium text-slate-600">
                         {currentLang === 'ar' ? 'منطقة شنغن' : currentLang === 'en' ? 'Schengen Area' : 'Espace Schengen'}
                       </span>
@@ -98,7 +98,7 @@ export const Services: React.FC<ServicesProps> = ({
 
                   {/* Carte 2 : Canada & Orientation */}
                   {(service.id === 'canada_orientation' || service.id === 'canada') && (
-                    <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
                       <span className="font-medium text-slate-600">
                         {currentLang === 'ar' ? 'كندا وإرشادات السفر' : currentLang === 'en' ? 'Canada & Advisory' : 'Canada & Conseils'}
                       </span>
@@ -192,7 +192,7 @@ export const Services: React.FC<ServicesProps> = ({
                           <div
                             key={iIdx}
                             title={ins.name}
-                            className="flex-1 flex items-center justify-center py-1 px-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[10px] font-bold text-slate-500 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-100 transition-all duration-200 cursor-default shadow-2xs"
+                            className="flex-1 flex items-center justify-center py-1 px-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[10px] font-bold text-slate-700 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-100 transition-all duration-200 cursor-default shadow-2xs"
                           >
                             {ins.label}
                           </div>

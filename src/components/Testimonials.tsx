@@ -10,6 +10,7 @@ import {
 import { translations } from '../data/translations';
 import { Reveal } from './ScrollReveal';
 import { GoogleReview, Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface TestimonialsProps {
   currentLang: Language;
@@ -127,7 +128,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ currentLang, onOpenC
               <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-start gap-4 sm:gap-6 flex-1 min-w-0">
                 <div className="w-24 min-h-24 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-sm flex flex-col items-center justify-center p-3 shrink-0">
                   <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none">
-                    {formattedRating}
+                    <Ltr>{formattedRating}</Ltr>
                   </span>
                   <div className="flex items-center text-amber-400 mt-2">
                     {[...Array(5)].map((_, i) => (
@@ -188,7 +189,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ currentLang, onOpenC
                 {testData.excerptsTitle}
               </h3>
               {formattedLastUpdated && (
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-slate-600 font-medium">
                   {testData.lastUpdatedPrefix} {formattedLastUpdated}
                 </p>
               )}
@@ -215,7 +216,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ currentLang, onOpenC
                             <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate">
                               {review.author}
                             </h4>
-                            <p className="text-xs text-slate-500">{formattedDate}</p>
+                            <p className="text-xs text-slate-600">{formattedDate}</p>
                           </div>
                         </div>
 
@@ -294,7 +295,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ currentLang, onOpenC
               >
                 <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                 <span>{testData.leaveReview}</span>
-                <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+                <ExternalLink className="w-3 h-3 text-slate-600 shrink-0" />
               </a>
 
               {onOpenConsultation && (

@@ -19,11 +19,12 @@ export interface CardProps {
   title: string;
   subtitle?: string;
   description?: string;
-  badge?: string;
+  badge?: string | React.ReactNode;
   icon?: LucideIcon;
   colorHex?: string; // Hex color for 10% opacity tints e.g. '#1A73E8'
   colorClass?: string; // e.g. 'blue' | 'emerald' | 'rose' | 'purple' | 'amber'
-  highlights?: string[];
+  highlights?: Array<string | React.ReactNode>;
+  highlightIcons?: Array<LucideIcon | undefined>;
   action?: CardAction;
   partnerLogos?: {
     type: 'airlines' | 'insurance';
@@ -42,6 +43,7 @@ export const Card: React.FC<CardProps> = ({
   colorHex = '#1A73E8',
   colorClass = 'blue',
   highlights,
+  highlightIcons,
   action,
   partnerLogos,
   children,
@@ -77,7 +79,7 @@ export const Card: React.FC<CardProps> = ({
 
           {badge && !subtitle && (
             <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-slate-200/80 text-slate-700 shadow-2xs ms-auto text-end">
-              {badge}
+              <span dir="auto">{badge}</span>
             </span>
           )}
         </div>
@@ -98,15 +100,18 @@ export const Card: React.FC<CardProps> = ({
 
           {/* Liste à puces avec coche Check dans un cercle teinté de 22px et ligne en pointillés au-dessus */}
           {highlights && highlights.length > 0 && (
-            <div className="pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-2.5">
-              {highlights.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  <div className={`w-[22px] h-[22px] rounded-full ${colors.bgTint} ${colors.textAccent} flex items-center justify-center shrink-0`}>
-                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+            <div className="pt-4 border-t border-dashed border-slate-200 space-y-2.5">
+              {highlights.map((item, idx) => {
+                const ItemIcon = highlightIcons?.[idx] || Check;
+                return (
+                  <div key={idx} className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                    <div className={`w-[22px] h-[22px] rounded-full ${colors.bgTint} ${colors.textAccent} flex items-center justify-center shrink-0`}>
+                      <ItemIcon className="w-3.5 h-3.5 stroke-[2.5]" />
+                    </div>
+                    <span dir="auto" className="leading-tight">{item}</span>
                   </div>
-                  <span className="leading-tight">{item}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -116,7 +121,7 @@ export const Card: React.FC<CardProps> = ({
       <div className="p-5 sm:p-6 pt-0 mt-auto">
         {/* LOGOS DES COMPAGNIES (cartes billets d'avion et assurance) */}
         {partnerLogos && (
-          <div className="pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 w-full">
+          <div className="pt-4 border-t border-dashed border-slate-200 w-full">
             {partnerLogos.type === 'airlines' ? (
               /* Billets d'avion : 3 colonnes sur ligne 1, Volotea & Vueling centrés sur ligne 2 */
               <div className="space-y-3">

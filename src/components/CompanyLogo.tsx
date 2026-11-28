@@ -12,7 +12,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({ name, src, alt, classN
 
   if (hasError) {
     return (
-      <span className="text-xs font-bold text-slate-700 dark:text-slate-300 text-center truncate">
+      <span className="text-xs font-bold text-slate-700 text-center truncate">
         {name}
       </span>
     );

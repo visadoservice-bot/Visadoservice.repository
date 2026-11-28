@@ -212,26 +212,33 @@ export const translations = {
       ]
     },
     trust: {
-      overline: "NOTRE ENGAGEMENT",
-      heading: "Votre projet de voyage mérite une attention particulière.",
-      subheading: "Nous privilégions une approche claire, humaine et transparente pour vous orienter dans vos réservations et vos démarches.",
-      pillars: [
-        {
-          title: "CLARTÉ",
-          description: "Des informations compréhensibles.",
-          detail: "Une communication simple et transparente : vous comprenez exactement chaque étape sans mauvaise surprise."
-        },
-        {
-          title: "RIGUEUR",
-          description: "Une vérification soignée.",
-          detail: "Une méthode attentive pour vérifier la conformité et la cohérence de vos éléments avant toute démarche officielle."
-        },
-        {
-          title: "PROXIMITÉ",
-          description: "Un conseiller dédié à votre écoute.",
-          detail: "Un échange direct avec une équipe disponible qui vous accueille et vous accompagne personnellement."
-        }
-      ]
+      sectionBadge: "Confiance, Rigueur & Transparence",
+      sectionTitle: "Services et accompagnement de voyage à Oran",
+      sectionDescription: "Au 14 Rue Capitaine Hadri Mohamed, nous vous recevons en personne pour vous orienter, vous assister dans vos démarches et vous accompagner dans vos réservations en toute sérénité.",
+      officeBadge: "Adresse officielle",
+      officeTitle: "Nos bureaux à Oran",
+      officeDescription: "Bureaux d'accueil et de consultation au centre-ville d'Oran pour examiner vos pièces et échanger en toute confidentialité.",
+      officeHours: "Samedi - Jeudi : 09h00 - 17h00",
+      officeCta: "Itinéraire Google Maps",
+      reviewsRatingSuffix: "sur Google Maps",
+      reviewsTitle: "Avis Clients Vérifiés",
+      reviewsDescription: "Retours d'expérience de voyageurs accompagnés pour leurs démarches de visa Schengen, Canada et réservations.",
+      reviewsDescriptionWithCount: "retours d'expérience de voyageurs accompagnés pour leurs démarches de visa Schengen, Canada et réservations.",
+      reviewsHighlight1: "Retours d'expérience réels",
+      reviewsHighlight2: "Vérification minutieuse",
+      reviewsCta: "Consulter les avis Google",
+      directBadge: "Ligne Directe",
+      directTitle: "Téléphone & WhatsApp Directs",
+      directDescription: "Pas de standard automatisé ni d'attente inutile : vous dialoguez en direct avec nos conseillers basés à Oran.",
+      directWhatsappLabel: "WhatsApp",
+      directCta: "Écrire sur WhatsApp",
+      accompanimentBadge: "Sur-mesure",
+      accompanimentTitle: "Accompagnement Rigoureux",
+      accompanimentDescription: "Conseils personnalisés selon votre destination, suivi de vos créneaux et assistance aux réservations officielles.",
+      accompanimentHighlight1: "Conseils et orientation sur-mesure",
+      accompanimentHighlight2: "Assistance aux réservations de voyage",
+      accompanimentHighlight3: "Transparence totale sans fausses promesses",
+      accompanimentCta: "Parler à un conseiller"
     },
     testimonials: {
       overline: "AVIS VÉRIFIÉS GOOGLE MAPS",
@@ -558,26 +565,33 @@ export const translations = {
       ]
     },
     trust: {
-      overline: "التزامنا تجاهكم",
-      heading: "مشروع سفركم يستحق اهتماماً وعناية فائقة.",
-      subheading: "نعتمد نهجاً مبنياً على الشفافية والوضوح والجدية لمرافقتكم في كافة ترتيبات سفركم.",
-      pillars: [
-        {
-          title: "الوضوح",
-          description: "معلومات مفهومة ودقيقة.",
-          detail: "شرح مبسط ومباشر يوضح لكم كافة الشروط والإجراءات دون تعقيدات."
-        },
-        {
-          title: "الدقة",
-          description: "تنظيم مهني باحترافية.",
-          detail: "منهج فحص دقيق لتنظيم المعطيات ومراجعة التناسق قبل الإيداع الرسمي."
-        },
-        {
-          title: "القرب",
-          description: "مستشار خاص يصغي إليكم.",
-          detail: "تواصل شخصي ومباشر مع مستشار يواكب طلبكم باهتمام واحترام."
-        }
-      ]
+      sectionBadge: "ثقة وشفافية • وهران",
+      sectionTitle: "خدمات سفر ومرافقة متكاملة في قلب وهران",
+      sectionDescription: "نستقبلكم في مكاتبنا بشارع حضري محمد لمرافقتكم وتوجيهكم في كافة إجراءات وحجوزات سفركم بكل شفافية واحترافية.",
+      officeBadge: "مقر رسمي",
+      officeTitle: "مكاتبنا المفتوحة بوهران",
+      officeDescription: "فضاء استقبال ومكاتب استشارة مكيفة ومهيأة لاستقبالكم مباشرة لمراجعة الوثائق والتوجيه في الإجراءات.",
+      officeHours: "السبت - الخميس: 09:00 إلى 17:00",
+      officeCta: "موقعنا على الخريطة",
+      reviewsRatingSuffix: "على Google Maps",
+      reviewsTitle: "تقييمات موثقة من زبائن حقيقيين",
+      reviewsDescription: "تقييمات حقيقية لمسافرين رافقناهم في إجراءات تأشيرة إسبانيا، فرنسا، كندا وحجوزات السفر.",
+      reviewsDescriptionWithCount: "تقييماً حقيقياً لمسافرين رافقناهم في إجراءات تأشيرة إسبانيا، فرنسا، كندا وحجوزات السفر.",
+      reviewsHighlight1: "شهادات زبائن موثوقة",
+      reviewsHighlight2: "تدقيق دقيق قبل الإيداع",
+      reviewsCta: "قراءة التقييمات على Google",
+      directBadge: "خط مباشر",
+      directTitle: "تواصل فوري دون وسطاء",
+      directDescription: "تواصل مباشر مع مستشارينا عبر الهاتف أو تطبيق واتساب للحصول على استفسارات سريعة وتحديد موعد الاستقبال.",
+      directWhatsappLabel: "واتساب",
+      directCta: "مراسلة عبر واتساب",
+      accompanimentBadge: "دراسة دقيقة",
+      accompanimentTitle: "مرافقة شاملة لرحلتكم",
+      accompanimentDescription: "استشارات شخصية، متابعة المواعيد المتاحة، ومساعدة في حجوزات السفر عبر المنصات المعتمدة.",
+      accompanimentHighlight1: "استشارات وإرشادات مخصصة",
+      accompanimentHighlight2: "مساعدة في حجوزات الطيران والإقامة",
+      accompanimentHighlight3: "شفافية كاملة دون وعود وهمية",
+      accompanimentCta: "تحدث مع مستشار"
     },
     testimonials: {
       overline: "تقييمات معتمدة على خرائط GOOGLE",
@@ -904,26 +918,33 @@ export const translations = {
       ]
     },
     trust: {
-      overline: "OUR COMMITMENT",
-      heading: "Your journey deserves singular care.",
-      subheading: "We emphasize transparency, human connection, and customized dedication throughout your journey.",
-      pillars: [
-        {
-          title: "CLARITY",
-          description: "Comprehensible insights.",
-          detail: "Straightforward communication: you understand every exact step with no surprises."
-        },
-        {
-          title: "RIGOR",
-          description: "Meticulous organization.",
-          detail: "Thorough cross-checking preventing omissions and upholding immaculate presentation."
-        },
-        {
-          title: "PROXIMITÉ",
-          description: "A dedicated advisor by your side.",
-          detail: "Direct interaction with a seasoned consultant who cares about your application from day one."
-        }
-      ]
+      sectionBadge: "Trust, Rigor & Transparency",
+      sectionTitle: "Integrated travel services and guidance in central Oran",
+      sectionDescription: "At 14 Rue Capitaine Hadri Mohamed, we welcome you in person to guide you through your travel bookings and application procedures with complete transparency.",
+      officeBadge: "Official Address",
+      officeTitle: "Our Offices in Oran",
+      officeDescription: "Reception and consultation offices in downtown Oran to review your documents and discuss your travel plans in complete confidentiality.",
+      officeHours: "Saturday - Thursday: 09:00 - 17:00",
+      officeCta: "Google Maps Directions",
+      reviewsRatingSuffix: "on Google Maps",
+      reviewsTitle: "Verified Client Reviews",
+      reviewsDescription: "Authentic reviews from travelers accompanied for their Schengen, Canada visa procedures, and travel bookings.",
+      reviewsDescriptionWithCount: "authentic reviews from travelers accompanied for their Schengen, Canada visa procedures, and travel bookings.",
+      reviewsHighlight1: "Authentic client feedback",
+      reviewsHighlight2: "Careful pre-submission verification",
+      reviewsCta: "Read Google Reviews",
+      directBadge: "Direct Line",
+      directTitle: "Direct Phone & WhatsApp",
+      directDescription: "No automated switchboard or unnecessary waiting: you speak directly with our advisors based in Oran.",
+      directWhatsappLabel: "WhatsApp",
+      directCta: "Message on WhatsApp",
+      accompanimentBadge: "Tailored",
+      accompanimentTitle: "Rigorous Accompaniment",
+      accompanimentDescription: "Personalized advice according to your destination, appointment slot monitoring, and assistance with official bookings.",
+      accompanimentHighlight1: "Tailored advice and guidance",
+      accompanimentHighlight2: "Travel booking assistance",
+      accompanimentHighlight3: "Total transparency with no false promises",
+      accompanimentCta: "Speak to an advisor"
     },
     testimonials: {
       overline: "VERIFIED GOOGLE MAPS REVIEWS",

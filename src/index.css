@@ -36,6 +36,7 @@
 }
 
 :root {
+  color-scheme: light;
   --visado-royal: #003E92;
   --visado-cyan: #009EE2;
   --visado-navy: #002458;

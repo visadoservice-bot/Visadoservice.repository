@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X, ShieldCheck, Lock, Globe, Phone, MapPin, MessageCircle, AlertCircle } from 'lucide-react';
 import { Language } from '../types';
 import { siteConfig } from '../data/config';
+import { Ltr } from './Ltr';
 
 interface LegalNoticeModalProps {
   isOpen: boolean;
@@ -71,7 +72,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                     ? 'Website Terms & Legal Notice'
                     : 'Conditions du site et Mentions légales'}
               </h2>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-slate-600 font-medium">
                 {isArabic ? 'Visado Service — وهران، الجزائر' : 'Visado Service — Oran, Algérie'}
               </p>
             </div>
@@ -164,7 +165,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                   )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
+                    <Ltr>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</Ltr>
                   </p>
                   {hasLegalValue(legal?.registreCommerce) && (
                     <p><span className="font-semibold text-slate-800">السجل التجاري (RC) : </span><span dir="ltr">{legal.registreCommerce}</span></p>
@@ -188,7 +189,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>{siteConfig.phone}</span>
+                      <Ltr>{siteConfig.phone}</Ltr>
                     </a>
                     {siteConfig.phoneSecondary && (
                       <>
@@ -198,14 +199,14 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                           className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>{siteConfig.phoneSecondary}</span>
+                          <Ltr>{siteConfig.phoneSecondary}</Ltr>
                         </a>
                       </>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500 pt-2 border-t border-slate-200/80 leading-relaxed">
+                <p className="text-xs text-slate-600 pt-2 border-t border-slate-200/80 leading-relaxed">
                   المعلومات المنشورة على هذا الموقع مخصصة للتعريف بالخدمات وتسهيل التواصل مع المكتب، ولا تحل محل المعلومات أو القرارات الرسمية الصادرة عن الجهات المختصة.
                 </p>
               </div>
@@ -285,7 +286,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                   )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
+                    <Ltr>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</Ltr>
                   </p>
                   {hasLegalValue(legal?.registreCommerce) && (
                     <p><span className="font-semibold text-slate-800">Trade Register (RC): </span>{legal.registreCommerce}</p>
@@ -309,7 +310,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>{siteConfig.phone}</span>
+                      <Ltr>{siteConfig.phone}</Ltr>
                     </a>
                     {siteConfig.phoneSecondary && (
                       <>
@@ -319,14 +320,14 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                           className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>{siteConfig.phoneSecondary}</span>
+                          <Ltr>{siteConfig.phoneSecondary}</Ltr>
                         </a>
                       </>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500 pt-2 border-t border-slate-200/80 leading-relaxed">
+                <p className="text-xs text-slate-600 pt-2 border-t border-slate-200/80 leading-relaxed">
                   The information published on this website is intended to introduce our services and facilitate contact with the office, and does not replace official information or decisions issued by competent authorities.
                 </p>
               </div>
@@ -406,7 +407,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                   )}
                   <p className="flex items-center gap-2 text-slate-600">
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</span>
+                    <Ltr>{siteConfig.address}, {siteConfig.postalCode} {siteConfig.agencyCity}</Ltr>
                   </p>
                   {hasLegalValue(legal?.registreCommerce) && (
                     <p><span className="font-semibold text-slate-800">Registre du Commerce (RC) : </span>{legal.registreCommerce}</p>
@@ -430,7 +431,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                       className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>{siteConfig.phone}</span>
+                      <Ltr>{siteConfig.phone}</Ltr>
                     </a>
                     {siteConfig.phoneSecondary && (
                       <>
@@ -440,14 +441,14 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
                           className="text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>{siteConfig.phoneSecondary}</span>
+                          <Ltr>{siteConfig.phoneSecondary}</Ltr>
                         </a>
                       </>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500 pt-2 border-t border-slate-200/80 leading-relaxed">
+                <p className="text-xs text-slate-600 pt-2 border-t border-slate-200/80 leading-relaxed">
                   Les informations publiées sur ce site sont destinées à présenter les prestations et à faciliter la prise de contact avec le bureau, et ne remplacent en aucun cas les informations ou décisions officielles émises par les autorités compétentes.
                 </p>
               </div>
@@ -458,7 +459,7 @@ export const LegalNoticeModal: React.FC<LegalNoticeModalProps> = ({
         </div>
 
         {/* Footer of modal */}
-        <div className="px-5 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500 shrink-0">
+        <div className="px-5 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs text-slate-600 shrink-0">
           <span className="font-medium">
             {isArabic ? 'Visado Service • وهران، الجزائر' : 'Visado Service • Oran, Algérie'}
           </span>

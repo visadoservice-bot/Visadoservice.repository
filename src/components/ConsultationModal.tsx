@@ -5,6 +5,7 @@ import { imagery } from '../data/imagery';
 import { translations } from '../data/translations';
 import { Language } from '../types';
 import { sendLeadNotification } from '../services/leadNotification';
+import { Ltr } from './Ltr';
 import {
   validateInquiryForm,
   hasFormErrors,
@@ -159,7 +160,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-500 hover:text-slate-800 rounded-full hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 text-slate-600 hover:text-slate-800 rounded-full hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors cursor-pointer shrink-0"
             aria-label={
               currentLang === 'ar'
                 ? 'إغلاق النافذة'
@@ -210,11 +211,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     ? 'Direct Call'
                     : 'Appel Direct'}
               </span>
-              <span
-                className="text-[10px] sm:text-[11px] text-slate-700 font-medium"
-                dir="ltr"
-              >
-                {siteConfig.phone}
+              <span className="text-[10px] sm:text-[11px] text-slate-700 font-medium">
+                <Ltr>{siteConfig.phone}</Ltr>
               </span>
             </a>
           </div>
@@ -223,7 +221,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-slate-200" />
             </div>
-            <span className="relative px-3 bg-white text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <span className="relative px-3 bg-white text-[11px] font-bold uppercase tracking-wider text-slate-600">
               {currentLang === 'ar'
                 ? 'أو اترك بياناتك لنتصل بك'
                 : currentLang === 'en'
@@ -411,7 +409,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       className="px-3 py-1.5 bg-[#003E92] hover:bg-[#002D6B] text-white font-bold rounded-lg text-xs inline-flex items-center gap-1"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>{siteConfig.phone}</span>
+                      <Ltr>{siteConfig.phone}</Ltr>
                     </a>
                   </div>
                 </div>
@@ -447,7 +445,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   )}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500 text-center pt-1">
+              <p className="text-[11px] text-slate-600 text-center pt-1">
                 {currentLang === 'ar'
                   ? 'يتم إرسال طلبكم لمستشارينا مع إمكانية المتابعة على واتساب'
                   : currentLang === 'en'
@@ -492,7 +490,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   className="w-full sm:w-auto px-4 py-2.5 bg-[#003E92] hover:bg-[#002D6B] text-white text-xs font-bold rounded-xl shadow-xs flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span dir="ltr">{siteConfig.phone}</span>
+                  <Ltr>{siteConfig.phone}</Ltr>
                 </a>
               </div>
               <div className="pt-2">

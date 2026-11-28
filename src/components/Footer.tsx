@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Logo } from './Logo';
 import { siteConfig } from '../data/config';
 import { Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface FooterProps {
   currentLang: Language;
@@ -46,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegalModal })
               title="Ouvrir sur Google Maps"
             >
               <MapPin className="w-3.5 h-3.5 text-[#009EE2] group-hover:scale-110 transition-transform shrink-0" />
-              <span dir="ltr" className="font-medium text-[11px] sm:text-xs truncate">14, Rue Capitaine Hadri Mohamed, Oran</span>
+              <Ltr className="font-medium text-[11px] sm:text-xs truncate">14, Rue Capitaine Hadri Mohamed, Oran</Ltr>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#009EE2]/20 text-[#009EE2] font-bold group-hover:bg-[#009EE2] group-hover:text-white transition-colors shrink-0">Maps ↗</span>
             </a>
           </div>
@@ -89,8 +90,8 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegalModal })
                   <span className="block text-[10px] text-[#8DA6C6] uppercase font-semibold tracking-wider">
                     {currentLang === 'ar' ? 'الهاتف' : 'Téléphone'}
                   </span>
-                  <span dir="ltr" className="text-sm font-bold text-white group-hover:text-[#009EE2] transition-colors">
-                    {siteConfig.phone}
+                  <span className="text-sm font-bold text-white group-hover:text-[#009EE2] transition-colors">
+                    <Ltr>{siteConfig.phone}</Ltr>
                   </span>
                 </div>
               </a>
@@ -108,8 +109,8 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegalModal })
                   <span className="block text-[10px] text-[#8DA6C6] uppercase font-semibold tracking-wider">
                     WhatsApp
                   </span>
-                  <span dir="ltr" className="text-sm font-bold text-[#4ADE80] group-hover:text-[#86EFAC] transition-colors">
-                    {siteConfig.whatsapp}
+                  <span className="text-sm font-bold text-[#4ADE80] group-hover:text-[#86EFAC] transition-colors">
+                    <Ltr>{siteConfig.whatsapp}</Ltr>
                   </span>
                 </div>
               </a>
@@ -119,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegalModal })
                 className="flex items-center gap-2 text-xs text-[#9FB3C8] hover:text-[#009EE2] transition-colors pt-1 break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#009EE2] shrink-0" />
-                <span>{siteConfig.email}</span>
+                <Ltr>{siteConfig.email}</Ltr>
               </a>
 
               <a

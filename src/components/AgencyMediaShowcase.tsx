@@ -21,6 +21,7 @@ import { imagery } from '../data/imagery';
 import { siteConfig } from '../data/config';
 import { Reveal } from './ScrollReveal';
 import { Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface AgencyMediaShowcaseProps {
   currentLang: Language;
@@ -310,8 +311,8 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
               {/* Physical trust indicators */}
               <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs font-medium text-slate-600">
                 <span className="flex items-center gap-1.5 text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-2xs">
-                  <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                  <span className="font-semibold">14, Rue Hadri Mohamed, Oran</span>
+                  <MapPin className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                  <Ltr className="font-semibold">14, Rue Hadri Mohamed, Oran</Ltr>
                 </span>
                 <span className="flex items-center gap-1.5 text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-2xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#003E92] shrink-0" />
@@ -416,7 +417,7 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                     </span>
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-slate-100 border border-white/20 backdrop-blur-md hidden sm:inline-flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-red-400" />
-                      <span>14 Rue Hadri Mohamed, Oran</span>
+                      <Ltr>14 Rue Hadri Mohamed, Oran</Ltr>
                     </span>
                   </div>
 
@@ -883,7 +884,7 @@ export const AgencyMediaShowcase: React.FC<AgencyMediaShowcaseProps> = ({
                   className="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/20 active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5 text-blue-400" />
-                  <span dir="ltr">{siteConfig.phone}</span>
+                  <Ltr>{siteConfig.phone}</Ltr>
                 </a>
 
                 <a

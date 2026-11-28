@@ -3,6 +3,7 @@ import { Share2, MapPin, Star, Copy, Check, ExternalLink, X, MessageCircle } fro
 import { siteConfig } from '../data/config';
 import { googleRating } from '../data/reviews';
 import { Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface ShareWidgetProps {
   currentLang: Language;
@@ -123,7 +124,7 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
                   <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                     {isArabic ? 'مشاركة وتقييم Visado Service' : 'Partager & Avis Google'}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-600">
                     {isArabic ? 'مشاركة الموقع أو الخريطة أو ترك تقييم' : 'Partager le site, l\'itinéraire ou laisser un avis'}
                   </p>
                 </div>
@@ -152,7 +153,7 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                       {isArabic ? '1. مشاركة رابط الموقع' : '1. Partager le site web'}
                     </h4>
-                    <p className="text-[11px] text-slate-500 truncate">
+                    <p className="text-[11px] text-slate-600 truncate">
                       {isArabic ? 'إرسال رابط الوكالة للأصدقاء' : 'Transmettre à vos proches'}
                     </p>
                   </div>
@@ -180,8 +181,8 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                       {isArabic ? '2. موقعنا على Google Maps' : '2. Localisation Google Maps'}
                     </h4>
-                    <p className="text-[11px] text-slate-500 truncate" dir="ltr">
-                      14, Rue Hadri Mohamed, Oran
+                    <p className="text-[11px] text-slate-600 truncate">
+                      <Ltr>14, Rue Hadri Mohamed, Oran</Ltr>
                     </p>
                   </div>
                 </div>
@@ -218,9 +219,11 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
                       {isArabic ? '3. إضافة تقييم على Google' : '3. Laisser un avis Google'}
                     </h4>
                     <p className="text-[11px] text-amber-800 font-medium truncate">
-                      {isArabic
-                        ? `تقييم ${googleRating.toFixed(1)}/5 ⭐ — شاركنا تجربتك`
-                        : `Note ${googleRating.toFixed(1)}/5 ⭐ — Votre avis compte`}
+                      {isArabic ? (
+                        <>تقييم <Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr> ⭐ — شاركنا تجربتك</>
+                      ) : (
+                        <>Note <Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr> ⭐ — Votre avis compte</>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -241,7 +244,7 @@ export const ShareWidget: React.FC<ShareWidgetProps> = ({ currentLang }) => {
 
             {/* Quick social share buttons */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-slate-500">
+              <span className="text-[11px] font-bold text-slate-600">
                 {isArabic ? 'مشاركة سريعة :' : 'Partage rapide :'}
               </span>
               <div className="flex items-center gap-2">

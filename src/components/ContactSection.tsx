@@ -6,6 +6,7 @@ import { translations } from '../data/translations';
 import { Reveal } from './ScrollReveal';
 import { Language, ContactFormData } from '../types';
 import { sendLeadNotification } from '../services/leadNotification';
+import { Ltr } from './Ltr';
 import {
   validateInquiryForm,
   hasFormErrors,
@@ -197,23 +198,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">
+                    <span className="text-xs text-slate-600 font-medium block">
                       {currentLang === 'ar' ? 'الهاتف المباشر & الحجوزات' : 'Téléphone & Réservations'}
                     </span>
                     <a
                       href={`tel:${siteConfig.phoneRaw}`}
                       className="font-bold text-slate-900 hover:text-[#002A79] hover:underline text-base inline-block tracking-tight"
-                      dir="ltr"
                     >
-                      {siteConfig.phone}
+                      <Ltr>{siteConfig.phone}</Ltr>
                     </a>
                     {siteConfig.phoneSecondary && (
                       <a
                         href={`tel:${siteConfig.phoneSecondary.replace(/\s+/g, '')}`}
-                        className="text-xs text-slate-500 hover:text-slate-800 block mt-0.5"
-                        dir="ltr"
+                        className="text-xs text-slate-600 hover:text-slate-800 block mt-0.5"
                       >
-                        {siteConfig.phoneSecondary} (Standard)
+                        <Ltr>{siteConfig.phoneSecondary}</Ltr> (Standard)
                       </a>
                     )}
                   </div>
@@ -225,7 +224,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <MessageCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">
+                    <span className="text-xs text-slate-600 font-medium block">
                       {currentLang === 'ar' ? 'واتساب متاح 7/7' : 'Assistance WhatsApp'}
                     </span>
                     <a
@@ -233,9 +232,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-bold text-slate-900 hover:text-emerald-700 hover:underline text-sm inline-block"
-                      dir="ltr"
                     >
-                      {siteConfig.whatsapp}
+                      <Ltr>{siteConfig.whatsapp}</Ltr>
                     </a>
                   </div>
                 </div>
@@ -246,12 +244,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">Email</span>
+                    <span className="text-xs text-slate-600 font-medium block">Email</span>
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="font-semibold text-slate-800 hover:text-[#002A79] break-all block"
                     >
-                      {siteConfig.email}
+                      <Ltr>{siteConfig.email}</Ltr>
                     </a>
                   </div>
                 </div>
@@ -262,11 +260,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">
+                    <span className="text-xs text-slate-600 font-medium block">
                       {currentLang === 'ar' ? 'العنوان' : 'Adresse physique'}
                     </span>
-                    <p className="font-semibold text-slate-800" dir="ltr">
-                      14, Rue Capitaine Hadri Mohamed, Oran
+                    <p className="font-semibold text-slate-800">
+                      <Ltr>14, Rue Capitaine Hadri Mohamed, Oran</Ltr>
                     </p>
                   </div>
                 </div>
@@ -277,7 +275,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">
+                    <span className="text-xs text-slate-600 font-medium block">
                       {currentLang === 'ar' ? 'أوقات العمل' : 'Horaires d\'ouverture'}
                     </span>
                     <p className="text-xs text-slate-800 font-semibold">
@@ -306,8 +304,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                   <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
                   <span className="truncate">{currentLang === 'ar' ? 'المقر بالواجهة الخارجية' : 'Façade Extérieure de nos Bureaux'}</span>
                 </div>
-                <div className="absolute bottom-3 right-3 bg-white/95 text-slate-900 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-md shadow-xs max-w-[calc(100%-24px)] truncate" dir="ltr">
-                  14 Rue Hadri Mohamed, Oran
+                <div className="absolute bottom-3 right-3 bg-white/95 text-slate-900 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-md shadow-xs max-w-[calc(100%-24px)] truncate">
+                  <Ltr>14 Rue Hadri Mohamed, Oran</Ltr>
                 </div>
               </div>
             </div>
@@ -343,8 +341,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                 />
               </div>
               <div className="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                <span className="text-xs text-slate-600 font-medium truncate" dir="ltr">
-                  📍 14, Rue Capitaine Hadri Mohamed, Oran
+                <span className="text-xs text-slate-600 font-medium truncate">
+                  📍 <Ltr>14, Rue Capitaine Hadri Mohamed, Oran</Ltr>
                 </span>
                 <a
                   href={siteConfig.googleMapsShareUrl}
@@ -570,7 +568,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                           className="px-3 py-1.5 bg-[#003E92] hover:bg-[#002D6B] text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>{siteConfig.phone}</span>
+                          <Ltr>{siteConfig.phone}</Ltr>
                         </a>
                       </div>
                     </div>
@@ -604,20 +602,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                         className="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center justify-center gap-2 border border-slate-200 transition-all active:scale-[0.98]"
                       >
                         <Phone className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
-                        <span dir="ltr">{siteConfig.phone}</span>
-                        <span className="text-[11px] text-slate-500 font-medium">({currentLang === 'ar' ? 'اتصال مباشر' : 'Appel direct'})</span>
+                        <Ltr>{siteConfig.phone}</Ltr>
+                        <span className="text-[11px] text-slate-600 font-medium">({currentLang === 'ar' ? 'اتصال مباشر' : 'Appel direct'})</span>
                       </a>
                     </div>
                   </div>
 
                   {/* Reassurance Micro-Copy */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 flex-wrap gap-2">
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 flex-wrap gap-2">
                     <span className="flex items-center gap-1 text-emerald-700 font-semibold">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>{currentLang === 'ar' ? 'بياناتكم محمية وسرية 100%' : 'Données confidentielles'}</span>
                     </span>
                     <span>{currentLang === 'ar' ? 'استشارة مجانية وبدون التزام' : '0% engagement • Devis gratuit'}</span>
-                    <span className="text-slate-600" dir="ltr">📍 14 Rue Hadri, Oran</span>
+                    <span className="text-slate-600">📍 <Ltr>14 Rue Hadri, Oran</Ltr></span>
                   </div>
                 </form>
               ) : (
@@ -653,7 +651,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                       className="bg-[#003E92] hover:bg-[#002D6B] active:bg-[#002458] text-white font-semibold text-xs sm:text-sm py-3.5 px-5 rounded-xl shadow-xs inline-flex items-center justify-center gap-2"
                     >
                       <Phone className="w-4 h-4" />
-                      <span>{currentLang === 'ar' ? `اتصال : ${siteConfig.phone}` : `Appeler le ${siteConfig.phone}`}</span>
+                      <span>
+                        {currentLang === 'ar' ? (
+                          <>اتصال : <Ltr>{siteConfig.phone}</Ltr></>
+                        ) : (
+                          <>Appeler le <Ltr>{siteConfig.phone}</Ltr></>
+                        )}
+                      </span>
                     </a>
                   </div>
 
@@ -664,15 +668,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentLang }) =
                     </div>
                     <div className="flex items-center justify-between text-slate-700">
                       <span>📱 WhatsApp :</span>
-                      <strong className="text-emerald-700" dir="ltr">{siteConfig.phone}</strong>
+                      <strong className="text-emerald-700"><Ltr>{siteConfig.phone}</Ltr></strong>
                     </div>
                     <div className="flex items-center justify-between text-slate-700">
                       <span>✉️ Email :</span>
-                      <strong className="text-blue-600">{siteConfig.email}</strong>
+                      <strong className="text-blue-600"><Ltr>{siteConfig.email}</Ltr></strong>
                     </div>
                     <div className="flex items-center justify-between text-slate-700">
                       <span>📍 Adresse :</span>
-                      <span>14, Rue Hadri Mohamed, Oran</span>
+                      <Ltr>14, Rue Hadri Mohamed, Oran</Ltr>
                     </div>
                   </div>
 

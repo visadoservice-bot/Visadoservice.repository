@@ -17,6 +17,7 @@ import { Logo } from './Logo';
 import { siteConfig, WHATSAPP_CONSULTANT_MESSAGE } from '../data/config';
 import { googleRating } from '../data/reviews';
 import { Language } from '../types';
+import { Ltr } from './Ltr';
 
 interface NavbarProps {
   currentLang: Language;
@@ -118,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: isArabic ? 'آراء وانطباعات الزبائن' : 'Avis Clients', 
       href: "#testimonials",
       icon: Star,
-      badge: `${googleRating.toFixed(1)}/5 ⭐`,
+      badge: <><Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr> ⭐</>,
     },
     { 
       id: 'contact',
@@ -150,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         }`}
       >
         {/* Micro Status Banner (Discreet & Premium) - Hidden on mobile smartphones */}
-        <div className={`hidden md:block transition-all duration-300 overflow-hidden bg-slate-50/90 border-b border-slate-100 text-xs text-slate-500 px-3.5 sm:px-6 ${
+        <div className={`hidden md:block transition-all duration-300 overflow-hidden bg-slate-50/90 border-b border-slate-100 text-xs text-slate-600 px-3.5 sm:px-6 ${
           isScrolled ? 'h-0 py-0 opacity-0 border-none' : 'py-1 sm:py-1.5 opacity-100'
         }`}>
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 text-[11px] sm:text-xs">
@@ -168,11 +169,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-700 font-semibold hover:underline shrink-0"
               >
-                <MapPin className="w-3 h-3 text-slate-500" />
+                <MapPin className="w-3 h-3 text-slate-600" />
                 <span>
-                  {isArabic
-                    ? `خرائط Google (${googleRating.toFixed(1)}/5)`
-                    : `Google Maps (${googleRating.toFixed(1)}/5)`}
+                  {isArabic ? (
+                    <>خرائط Google (<Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr>)</>
+                  ) : (
+                    <>Google Maps (<Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr>)</>
+                  )}
                 </span>
                 <ExternalLink className="w-2.5 h-2.5 opacity-70" />
               </a>
@@ -185,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="hidden md:flex items-center gap-1.5 text-slate-700 hover:text-slate-900 font-bold transition-colors"
               >
                 <Phone className="w-3 h-3 text-slate-600" />
-                <span dir="ltr">{siteConfig.phone}</span>
+                <Ltr>{siteConfig.phone}</Ltr>
               </a>
 
               {/* Language Switcher desktop */}
@@ -472,9 +475,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <p className="text-[11px] text-slate-300 flex items-center gap-1">
                         <Star className="w-3 h-3 text-amber-400 fill-current" />
                         <span>
-                          {isArabic
-                            ? `تقييم ${googleRating.toFixed(1)}/5 على خرائط Google`
-                            : `Note ${googleRating.toFixed(1)}/5 sur Google Maps`}
+                          {isArabic ? (
+                            <>تقييم <Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr> على خرائط Google</>
+                          ) : (
+                            <>Note <Ltr>{`${googleRating.toFixed(1)}/5`}</Ltr> sur Google Maps</>
+                          )}
                         </span>
                       </p>
                     </div>
@@ -522,7 +527,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Micro Footer Badge inside Drawer */}
-            <div className="py-2.5 px-4 bg-slate-100/80 border-t border-slate-200/80 text-center text-[11px] text-slate-500 font-medium shrink-0 flex items-center justify-center gap-1.5">
+            <div className="py-2.5 px-4 bg-slate-100/80 border-t border-slate-200/80 text-center text-[11px] text-slate-600 font-medium shrink-0 flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>{isArabic ? 'مقر استقبال وخدمات موثوقة بوهران' : 'Accueil physique & conseil dédié à Oran'}</span>
             </div>
